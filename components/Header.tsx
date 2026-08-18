@@ -19,6 +19,9 @@ export default function Header() {
           <Link href="/deduction-letter" className="transition-colors hover:text-moss">
             Deduction Letter
           </Link>
+          <Link href="/guides" className="transition-colors hover:text-moss">
+            Guides
+          </Link>
           <Link href="/tools" className="transition-colors hover:text-moss">
             All Tools
           </Link>

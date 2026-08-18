@@ -53,6 +53,52 @@ export default function AboutPage() {
 
         <section>
           <h2 className="font-serif text-xl font-bold text-ink">
+            Our editorial standards
+          </h2>
+          <p className="mt-2">
+            Everything published here is written and reviewed in-house rather
+            than syndicated or auto-generated from a feed. We hold ourselves to
+            four rules:
+          </p>
+          <ul className="mt-3 ml-5 list-disc space-y-2">
+            <li>
+              <strong>Cite the source.</strong> Every state-level claim names
+              the statute it comes from, so you can check it rather than take
+              our word for it.
+            </li>
+            <li>
+              <strong>Don&apos;t hardcode figures that expire.</strong> Where a
+              rule depends on a number that is republished each year — deposit
+              interest rates, CPI-linked rent caps — our tools ask you for the
+              current figure instead of burying a stale one that looks
+              authoritative and is quietly wrong.
+            </li>
+            <li>
+              <strong>Say when something is uncertain.</strong> Where the answer
+              genuinely depends on local ordinances or specific facts, we say
+              so. &quot;No statewide cap&quot; is never presented as &quot;no
+              limit.&quot;
+            </li>
+            <li>
+              <strong>Stay in our lane.</strong> We publish general information
+              and self-help tooling. We don&apos;t give legal or tax advice, and
+              we say plainly when a question belongs with an attorney, a tax
+              professional, or a local housing authority.
+            </li>
+          </ul>
+          <p className="mt-3">
+            If you find something inaccurate, tell us — corrections from readers
+            are one of the most reliable ways we catch changes in the law. See
+            our full{" "}
+            <Link href="/disclaimer" className="underline hover:text-moss">
+              legal disclaimer
+            </Link>{" "}
+            for the limits of what this site can do.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-serif text-xl font-bold text-ink">
             How it stays free
           </h2>
           <p className="mt-2">

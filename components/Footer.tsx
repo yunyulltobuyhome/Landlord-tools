@@ -86,6 +86,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/guides" className="transition-colors hover:text-moss">
+                  In-Depth Guides
+                </Link>
+              </li>
+              <li>
                 <Link href="/state" className="transition-colors hover:text-moss">
                   State-by-State Deposit Laws
                 </Link>
@@ -153,6 +158,11 @@ export default function Footer() {
               <li>
                 <Link href="/terms" className="transition-colors hover:text-moss">
                   Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link href="/disclaimer" className="transition-colors hover:text-moss">
+                  Legal Disclaimer
                 </Link>
               </li>
               <li>
