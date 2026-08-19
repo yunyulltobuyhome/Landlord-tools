@@ -71,6 +71,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${SITE_URL}/guides/security-deposit-scenarios`,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${SITE_URL}/guides/get-your-security-deposit-back`,
       changeFrequency: "monthly",
       priority: 0.9,

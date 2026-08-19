@@ -17,6 +17,13 @@ const guides = [
       "Collecting, holding, deducting and returning — the deadlines and paperwork that decide most disputes, and the five mistakes that cost landlords the most money.",
   },
   {
+    href: "/guides/security-deposit-scenarios",
+    audience: "Worked examples",
+    title: "Seven deposit scenarios, worked through",
+    blurb:
+      "Seven move-outs with the actual arithmetic attached — what was charged, what the statute allowed, and what the gap cost. The deadline, proration and itemization traps, with numbers.",
+  },
+  {
     href: "/guides/get-your-security-deposit-back",
     audience: "For renters",
     title: "How to get your security deposit back",
