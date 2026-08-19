@@ -3,7 +3,8 @@
 // JSON-LD derives from this, so it MUST match the host Google can reach.
 export const SITE_URL = "https://golandlordtools.com";
 export const SITE_NAME = "Landlord Tools";
-export const SITE_TAGLINE = "Security deposit calculators & documents for independent landlords";
+export const SITE_TAGLINE =
+  "Security deposit calculators, deduction letters & state deposit law";
 
 // Contact address shown on legal/contact pages. Update to a real inbox.
 export const CONTACT_EMAIL = "hello@golandlordtools.com";

@@ -154,11 +154,11 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-5xl px-5 py-20">
         <h2 className="font-serif text-3xl font-bold tracking-tight">
-          More free tools for the rest of the rent cycle
+          The security deposit toolkit
         </h2>
         <p className="mt-3 max-w-2xl font-sans text-ink/60">
-          Beyond move-out: proration, late fees, condition checklists, and
-          receipts.
+          Covering the deposit from the day a tenant moves in to the day the
+          refund is mailed.
         </p>
         <div className="mt-7 grid gap-5 sm:grid-cols-2">
           <Link
@@ -166,47 +166,47 @@ export default function HomePage() {
             className="card-flat rounded-2xl bg-white p-7 transition-colors hover:border-moss"
           >
             <h3 className="font-serif text-lg font-bold">
-              Move-In / Move-Out Checklist
+              Condition Checklist with Photos
             </h3>
             <p className="mt-2 font-sans text-sm text-ink/60">
-              Attach photos to each room and export a signed PDF — the best
-              evidence in a deposit dispute.
+              Attach photos to each room and export a signed PDF — the
+              evidence every deduction ultimately rests on.
             </p>
           </Link>
           <Link
-            href="/rent-receipt-generator"
+            href="/deduction-letter"
             className="card-flat rounded-2xl bg-white p-7 transition-colors hover:border-moss"
           >
             <h3 className="font-serif text-lg font-bold">
-              Rent Receipt Generator
+              Itemized Deduction Letter
             </h3>
             <p className="mt-2 font-sans text-sm text-ink/60">
-              A clean, dated PDF receipt for any rent payment, in under a
-              minute.
+              The written statement nearly every state requires before you can
+              keep any part of a deposit.
             </p>
           </Link>
           <Link
-            href="/prorated-rent-calculator"
+            href="/security-deposit-interest-calculator"
             className="card-flat rounded-2xl bg-white p-7 transition-colors hover:border-moss"
           >
             <h3 className="font-serif text-lg font-bold">
-              Prorated Rent Calculator
+              Deposit Interest Calculator
             </h3>
             <p className="mt-2 font-sans text-sm text-ink/60">
-              Charge the right amount when a tenant moves in or out
-              mid-month.
+              Interest owed in the states that require it, with a rate you can
+              set so it never goes stale.
             </p>
           </Link>
           <Link
-            href="/late-fee-calculator"
+            href="/can-a-landlord-charge-for"
             className="card-flat rounded-2xl bg-white p-7 transition-colors hover:border-moss"
           >
             <h3 className="font-serif text-lg font-bold">
-              Late Rent Fee Calculator
+              Wear and Tear vs. Damage
             </h3>
             <p className="mt-2 font-sans text-sm text-ink/60">
-              Work out a flat, percentage, or per-day late fee after the
-              grace period.
+              Whether carpet, paint, cleaning or nail holes are chargeable — or
+              your cost as the landlord.
             </p>
           </Link>
         </div>
@@ -214,8 +214,55 @@ export default function HomePage() {
           href="/tools"
           className="mt-7 inline-block font-sans text-sm font-semibold text-moss hover:underline"
         >
-          View all tools →
+          All tools, grouped by situation →
         </Link>
+      </section>
+
+      <section className="mx-auto max-w-5xl px-5 pb-20">
+        <h2 className="font-serif text-3xl font-bold tracking-tight">
+          Guides, worked through with numbers
+        </h2>
+        <p className="mt-3 max-w-2xl font-sans text-ink/60">
+          Longer reads on where deposits actually go wrong — including seven
+          move-out scenarios with the arithmetic shown line by line.
+        </p>
+        <div className="mt-7 grid gap-5 sm:grid-cols-3">
+          <Link
+            href="/guides/security-deposit-scenarios"
+            className="card-flat rounded-2xl bg-white p-7 transition-colors hover:border-moss"
+          >
+            <h3 className="font-serif text-lg font-bold">
+              Seven deposit scenarios
+            </h3>
+            <p className="mt-2 font-sans text-sm text-ink/60">
+              What was charged, what the statute allowed, and what the gap cost.
+            </p>
+          </Link>
+          <Link
+            href="/guides/landlord-security-deposit-guide"
+            className="card-flat rounded-2xl bg-white p-7 transition-colors hover:border-moss"
+          >
+            <h3 className="font-serif text-lg font-bold">
+              The landlord&apos;s guide
+            </h3>
+            <p className="mt-2 font-sans text-sm text-ink/60">
+              Collecting, holding, deducting, returning — and the five costliest
+              mistakes.
+            </p>
+          </Link>
+          <Link
+            href="/guides/get-your-security-deposit-back"
+            className="card-flat rounded-2xl bg-white p-7 transition-colors hover:border-moss"
+          >
+            <h3 className="font-serif text-lg font-bold">
+              Getting your deposit back
+            </h3>
+            <p className="mt-2 font-sans text-sm text-ink/60">
+              For renters: what to do before you leave, and when a landlord
+              keeps too much.
+            </p>
+          </Link>
+        </div>
       </section>
 
       <section className="mx-auto max-w-5xl px-5 py-20">

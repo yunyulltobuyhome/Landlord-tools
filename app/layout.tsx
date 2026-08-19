@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Free security deposit return calculator, itemized deduction letter generator, and state-by-state deposit law guides for independent landlords and small property owners.",
+    "Free security deposit calculators, itemized deduction letters, move-out condition checklists, and security deposit law for all 50 states — for landlords and renters. No signup.",
   alternates: { canonical: "/" },
   robots: {
     index: true,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description:
-      "Free security deposit calculators, document generators, and state-by-state deposit law guides.",
+      "Free security deposit calculators, deduction letters, and deposit law for all 50 states.",
     url: SITE_URL,
   },
   twitter: {
