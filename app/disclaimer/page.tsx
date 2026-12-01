@@ -1,132 +1,25 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SITE_NAME, CONTACT_EMAIL } from "@/lib/site";
+import Page from "@/components/Page";
 
 export const metadata: Metadata = {
-  title: "Legal Disclaimer",
-  description: `${SITE_NAME} provides self-help tools and general information, not legal or tax advice. Read the full disclaimer covering accuracy, generated documents, and your responsibilities.`,
-  alternates: { canonical: "/disclaimer" },
+  title: "이용 안내 및 면책",
+  description: "블로그 글의 성격과 이용 시 유의할 점.",
+  alternates: { canonical: "/disclaimer/" },
 };
 
-export default function DisclaimerPage() {
+export default function Disclaimer() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-14">
-      <p className="font-sans text-xs font-bold uppercase tracking-widest text-moss">
-        Legal
-      </p>
-      <h1 className="mt-2 font-serif text-4xl font-bold">Legal Disclaimer</h1>
-      <p className="mt-2 font-sans text-sm text-ink/50">
-        Last updated:{" "}
-        {new Date().toLocaleDateString("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })}
-      </p>
-
-      <div className="mt-8 space-y-6 font-sans text-sm leading-relaxed text-ink/80">
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            Not legal or tax advice
-          </h2>
-          <p className="mt-2">
-            {SITE_NAME} provides self-help calculators, document templates, and
-            general summaries of publicly available landlord-tenant law for
-            informational purposes only. It is <strong>not</strong> a law firm
-            or an accounting firm, is not a substitute for a professional, and
-            does not provide legal or tax advice. Using this website, its tools,
-            or its generated documents does not create an attorney-client or
-            accountant-client relationship.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            No guarantee of outcome
-          </h2>
-          <p className="mt-2">
-            Nothing here guarantees any particular result — whether a deposit is
-            returned, whether a deduction is upheld, or how any dispute, demand,
-            or small-claims matter is resolved. Figures, deadlines, and
-            documents produced by these tools are estimates and starting points
-            based on the information you enter, not determinations of your legal
-            rights or obligations.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            Accuracy and currency of information
-          </h2>
-          <p className="mt-2">
-            Landlord-tenant law varies by state and by city, changes over time,
-            and can turn on facts specific to your situation. The state
-            summaries, deposit caps, deadlines, interest figures, penalties, and
-            statute references on this site are general and may be incomplete,
-            out of date, or inapplicable to your circumstances, and they do not
-            account for local ordinances that can be stricter. They are provided{" "}
-            <strong>&quot;as is&quot; without warranty of any kind</strong>.
-            Always verify against the official statute or with a licensed
-            professional before relying on any figure.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            Documents you generate
-          </h2>
-          <p className="mt-2">
-            The letters, statements, checklists, receipts, ledgers, worksheets,
-            and packets generated here are templates populated with information
-            you provide. You are solely responsible for reviewing each document
-            for accuracy and for complying with any notice, delivery, timing, or
-            formatting requirements that apply in your jurisdiction before using
-            or sending it.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            Limitation of liability
-          </h2>
-          <p className="mt-2">
-            To the fullest extent permitted by law, {SITE_NAME} and its
-            operators are not liable for any damages arising from your use of,
-            or reliance on, the calculators, templates, documents, or
-            information on this site, including damages resulting from errors,
-            omissions, or outdated information. Your use of the site is governed
-            by our{" "}
-            <Link href="/terms" className="underline hover:text-moss">
-              Terms of Service
-            </Link>
-            .
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            When to consult a professional
-          </h2>
-          <p className="mt-2">
-            For advice about your specific situation — a contested deposit, an
-            eviction, a lease dispute, or anything with meaningful money at
-            stake — consult a licensed attorney in your state, your local
-            housing authority, or your small-claims court. For tax questions,
-            consult a qualified tax professional.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">Questions</h2>
-          <p className="mt-2">
-            Questions about this disclaimer can be sent to{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-moss">
-              {CONTACT_EMAIL}
-            </a>
-            .
-          </p>
-        </section>
-      </div>
-    </div>
+    <Page title="이용 안내 및 면책">
+      <h2>정보 제공 목적</h2>
+      <p>이 블로그의 글은 일반적인 정보 제공을 위한 것이며, 투자·세무·법률·의료 자문이 아닙니다. 글에 나오는 계산 예시는 이해를 돕기 위해 가정한 값이고, 실제 결과는 개인의 소득, 상품 조건, 시기에 따라 다릅니다.</p>
+      <h2>최신성</h2>
+      <p>세율, 공제 한도, 금리, 제도, 소프트웨어 메뉴 구성은 바뀔 수 있습니다. 글마다 작성 시점이 있으며 이후 변경된 내용은 반영되지 않았을 수 있습니다. 중요한 결정 전에는 국세청, 금융감독원, 해당 금융회사, 제조사 등 공식 출처의 최신 안내를 확인해 주세요.</p>
+      <h2>책임의 범위</h2>
+      <p>글을 참고해 내린 결정과 그 결과에 대해서는 이용자 본인에게 책임이 있습니다. 블로그 운영자는 글의 정확성을 위해 노력하지만 모든 상황에서의 정확성이나 완전성을 보증하지 않습니다.</p>
+      <h2>광고</h2>
+      <p>이 사이트는 Google 애드센스 광고를 게재할 수 있습니다. 광고는 글의 내용과 무관하게 Google이 선택해 노출하며, 광고 속 상품이나 서비스는 운영자가 보증하지 않습니다.</p>
+      <h2>외부 링크</h2>
+      <p>외부 사이트로 연결되는 링크의 내용은 해당 사이트의 책임입니다.</p>
+    </Page>
   );
 }

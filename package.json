@@ -1,5 +1,5 @@
 {
-  "name": "landlord-tools",
+  "name": "life-formula",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -12,10 +12,11 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource-variable/noto-sans-kr": "^5.3.1",
+    "marked": "^18.4.0",
     "next": "14.2.35",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "jspdf": "^4.2.1"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
@@ -28,5 +29,6 @@
   },
   "overrides": {
     "postcss": "^8.5.10"
-  }
+  },
+  "description": "생활공식 블로그"
 }

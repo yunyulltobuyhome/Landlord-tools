@@ -1,149 +1,36 @@
 import type { Metadata } from "next";
-import { SITE_NAME, CONTACT_EMAIL } from "@/lib/site";
+import Page from "@/components/Page";
+import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: `How ${SITE_NAME} handles data: what stays in your browser, what cookies or analytics are used, and your choices.`,
-  alternates: { canonical: "/privacy" },
+  title: "개인정보처리방침",
+  description: "수집하는 정보, 쿠키와 광고, 이용자의 선택권 안내.",
+  alternates: { canonical: "/privacy/" },
 };
 
-export default function PrivacyPage() {
+export default function Privacy() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-14">
-      <p className="font-sans text-xs font-bold uppercase tracking-widest text-moss">
-        Legal
-      </p>
-      <h1 className="mt-2 font-serif text-4xl font-bold">Privacy Policy</h1>
-      <p className="mt-2 font-sans text-sm text-ink/50">
-        Last updated: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
-      </p>
-
-      <div className="mt-8 space-y-6 font-sans text-sm leading-relaxed text-ink/80">
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">What this site is</h2>
-          <p className="mt-2">
-            {SITE_NAME} provides free calculators and document generators for
-            landlords. This policy explains what information is collected
-            when you use the site and what choices you have.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            Data you enter into the calculators
-          </h2>
-          <p className="mt-2">
-            Amounts, dates, tenant names, and any other details you type into
-            the Security Deposit Calculator or the document generators are
-            processed entirely in your browser. That data is never sent to
-            our servers, stored in a database, or shared with any third
-            party — it exists only on your device for as long as the page
-            stays open. Generated PDFs are created locally in your browser
-            and download straight to your device.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            Cookies and analytics
-          </h2>
-          <p className="mt-2">
-            We may use privacy-focused analytics (such as aggregate page-view
-            counts) and advertising services to keep this site free.
-            Analytics and advertising providers may use cookies or similar
-            technologies to measure traffic and serve ads. We show a consent
-            banner and honor your choice before setting any non-essential
-            (analytics or advertising) cookies. You can change your choice at
-            any time through the &quot;Cookie settings&quot; link in the
-            footer, or block and delete cookies in your browser settings. Our
-            dedicated{" "}
-            <a href="/cookies" className="underline hover:text-moss">
-              Cookie Policy
-            </a>{" "}
-            explains each category.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            Advertising and Google AdSense
-          </h2>
-          <p className="mt-2">
-            If this site displays ads, it does so through Google AdSense.
-            Third-party vendors, including Google, use cookies to serve ads
-            based on your prior visits to this and other websites. Google&apos;s
-            use of advertising cookies enables it and its partners to serve
-            ads to you based on your visits to this and/or other sites on the
-            internet.
-          </p>
-          <p className="mt-2">
-            You can opt out of personalized advertising by visiting{" "}
-            <a
-              href="https://www.google.com/settings/ads"
-              className="underline hover:text-moss"
-            >
-              Google Ad Settings
-            </a>
-            . You can also opt out of some third-party vendors&apos; use of
-            cookies for personalized advertising at{" "}
-            <a
-              href="https://www.aboutads.info/choices/"
-              className="underline hover:text-moss"
-            >
-              aboutads.info
-            </a>
-            . For visitors in the EEA, UK, and Switzerland, we request
-            consent before advertising cookies are set, as required by
-            Google&apos;s EU user consent policy.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            Server logs
-          </h2>
-          <p className="mt-2">
-            Like most websites, our hosting provider may automatically log
-            basic technical information (such as IP address, browser type,
-            and pages requested) for security and performance monitoring.
-            These logs are not used to identify individual visitors.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            Your choices
-          </h2>
-          <p className="mt-2">
-            Because calculator inputs never leave your browser, there is
-            nothing to request, export, or delete from our side. To limit
-            analytics or ad cookies, use your browser&apos;s privacy
-            settings or a content blocker.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            Changes to this policy
-          </h2>
-          <p className="mt-2">
-            We may update this policy as the site adds features. Material
-            changes will be reflected by updating the date at the top of
-            this page.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">Contact</h2>
-          <p className="mt-2">
-            Questions about this policy can be sent to{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-moss">
-              {CONTACT_EMAIL}
-            </a>
-            .
-          </p>
-        </section>
-      </div>
-    </div>
+    <Page title="개인정보처리방침" updated="2026년 12월 1일">
+      <p>{SITE_NAME}(이하 "블로그")은 이용자의 개인정보를 소중히 다루며 「개인정보 보호법」 등 관련 법령을 따릅니다.</p>
+      <h2>1. 직접 수집하는 정보</h2>
+      <p>블로그에는 회원가입, 댓글, 뉴스레터 기능이 없으며 이용자의 이름·연락처 등을 직접 수집하지 않습니다. 문의 메일을 보내시는 경우 답변을 위해 메일 주소와 내용이 일시적으로 보관되며, 처리가 끝나면 삭제합니다.</p>
+      <h2>2. 자동으로 수집되는 정보와 쿠키</h2>
+      <p>블로그를 이용하면 접속 기록(IP 주소, 브라우저 종류, 방문 페이지, 접속 시각 등)이 호스팅 서비스(Cloudflare)의 서버에 기록될 수 있습니다. 이는 서비스 제공과 보안 목적으로 사용됩니다.</p>
+      <h2>3. 광고와 쿠키</h2>
+      <p>블로그는 Google 애드센스를 통해 광고를 게재합니다. Google을 포함한 제3자 광고 사업자는 쿠키를 사용해 이용자가 이 사이트와 다른 사이트를 방문한 기록을 바탕으로 광고를 표시할 수 있습니다.</p>
+      <ul>
+        <li>이용자는 <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다.</li>
+        <li><a href="https://policies.google.com/technologies/ads?hl=ko" rel="noopener noreferrer" target="_blank">Google의 광고 기술 및 쿠키 사용 안내</a>에서 자세한 내용을 볼 수 있습니다.</li>
+        <li>브라우저 설정에서 쿠키 저장을 거부하거나 삭제할 수 있습니다. 다만 일부 기능이 제한될 수 있습니다.</li>
+      </ul>
+      <h2>4. 개인정보의 제3자 제공·위탁</h2>
+      <p>블로그는 이용자의 개인정보를 제3자에게 판매하거나 제공하지 않습니다. 호스팅(Cloudflare)과 광고(Google)는 각 사의 개인정보 처리방침에 따라 정보를 처리합니다.</p>
+      <h2>5. 이용자의 권리</h2>
+      <p>이용자는 자신의 개인정보에 대해 열람, 정정, 삭제, 처리정지를 요청할 수 있습니다. 아래 연락처로 문의해 주세요.</p>
+      <h2>6. 방침의 변경</h2>
+      <p>이 방침이 바뀌면 이 페이지에 수정일과 함께 게시합니다.</p>
+      <h2>7. 문의</h2>
+      <p>개인정보 관련 문의: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    </Page>
   );
 }

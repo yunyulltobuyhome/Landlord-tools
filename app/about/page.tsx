@@ -1,138 +1,33 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SITE_NAME, CONTACT_EMAIL } from "@/lib/site";
+import Page from "@/components/Page";
+import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: `About ${SITE_NAME} — who we are, what these free landlord tools do, and how the state deposit-law information is put together.`,
-  alternates: { canonical: "/about" },
+  title: "블로그 소개",
+  description: `${SITE_NAME}이 어떤 글을 어떤 기준으로 쓰는지 소개합니다.`,
+  alternates: { canonical: "/about/" },
 };
 
-export default function AboutPage() {
+export default function About() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-14">
-      <p className="font-sans text-xs font-bold uppercase tracking-widest text-moss">
-        About
-      </p>
-      <h1 className="mt-2 font-serif text-4xl font-bold">About Landlord Tools</h1>
-
-      <div className="mt-8 space-y-6 font-sans text-sm leading-relaxed text-ink/80">
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            What this site is
-          </h2>
-          <p className="mt-2">
-            {SITE_NAME} is a small, independent set of free calculators and
-            document generators for landlords — especially the millions of
-            individual &quot;mom-and-pop&quot; owners in the United States
-            who manage one or a handful of rental units themselves. We build
-            the specific, practical tools those owners reach for around
-            move-out and rent day: a security deposit return calculator, an
-            itemized deduction letter generator, move-in and move-out
-            condition checklists, a prorated rent calculator, a late fee
-            calculator, and a rent receipt generator.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            How we approach the information
-          </h2>
-          <p className="mt-2">
-            Our state-by-state pages summarize publicly available
-            landlord-tenant statutes — deposit caps, refund deadlines,
-            interest requirements, and penalties — and cite the underlying
-            statute for each state so you can verify it yourself. We review
-            this information periodically, but laws change and local
-            ordinances can be stricter, so we present it as a well-sourced
-            starting point rather than the last word. Everything on the
-            site is general information and self-help tooling, not legal
-            advice.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            Our editorial standards
-          </h2>
-          <p className="mt-2">
-            Everything published here is written and reviewed in-house rather
-            than syndicated or auto-generated from a feed. We hold ourselves to
-            four rules:
-          </p>
-          <ul className="mt-3 ml-5 list-disc space-y-2">
-            <li>
-              <strong>Cite the source.</strong> Every state-level claim names
-              the statute it comes from, so you can check it rather than take
-              our word for it.
-            </li>
-            <li>
-              <strong>Don&apos;t hardcode figures that expire.</strong> Where a
-              rule depends on a number that is republished each year — deposit
-              interest rates, CPI-linked rent caps — our tools ask you for the
-              current figure instead of burying a stale one that looks
-              authoritative and is quietly wrong.
-            </li>
-            <li>
-              <strong>Say when something is uncertain.</strong> Where the answer
-              genuinely depends on local ordinances or specific facts, we say
-              so. &quot;No statewide cap&quot; is never presented as &quot;no
-              limit.&quot;
-            </li>
-            <li>
-              <strong>Stay in our lane.</strong> We publish general information
-              and self-help tooling. We don&apos;t give legal or tax advice, and
-              we say plainly when a question belongs with an attorney, a tax
-              professional, or a local housing authority.
-            </li>
-          </ul>
-          <p className="mt-3">
-            If you find something inaccurate, tell us — corrections from readers
-            are one of the most reliable ways we catch changes in the law. See
-            our full{" "}
-            <Link href="/disclaimer" className="underline hover:text-moss">
-              legal disclaimer
-            </Link>{" "}
-            for the limits of what this site can do.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">
-            How it stays free
-          </h2>
-          <p className="mt-2">
-            The calculators run entirely in your browser — nothing you type
-            is uploaded or stored on our servers. To cover hosting and keep
-            the tools free, the site may show advertising and use
-            privacy-respecting analytics. You control non-essential cookies
-            through the consent banner and our{" "}
-            <Link href="/cookies" className="underline hover:text-moss">
-              Cookie Policy
-            </Link>
-            .
-          </p>
-        </section>
-
-        <section>
-          <h2 className="font-serif text-xl font-bold text-ink">Contact</h2>
-          <p className="mt-2">
-            Questions, corrections to a state summary, or suggestions for a
-            new tool are genuinely welcome — reach us any time at{" "}
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="underline hover:text-moss"
-            >
-              {CONTACT_EMAIL}
-            </a>{" "}
-            or through the{" "}
-            <Link href="/contact" className="underline hover:text-moss">
-              contact page
-            </Link>
-            .
-          </p>
-        </section>
-      </div>
-    </div>
+    <Page title="블로그 소개">
+      <p>{SITE_NAME}은 돈, IT, 살림처럼 매일 마주치지만 정리된 설명을 찾기 어려운 주제를 다루는 블로그입니다.</p>
+      <h2>다루는 주제</h2>
+      <ul>
+        <li><strong>재테크</strong>: 통장 관리, 비상금, 복리, 연말정산처럼 월급쟁이가 매달 쓰는 돈 이야기</li>
+        <li><strong>IT·테크</strong>: 컴퓨터와 스마트폰 문제 해결, 계정 보안, 피싱 대응</li>
+        <li><strong>생활 꿀팁</strong>: 청소, 이사, 전월세 계약 전 확인 사항</li>
+      </ul>
+      <h2>글을 쓰는 기준</h2>
+      <ul>
+        <li>"좋다/나쁘다"보다 숫자와 순서로 설명합니다. 계산 예시는 가정한 값이며, 글 안에 가정이라고 밝힙니다.</li>
+        <li>세율, 한도, 제도처럼 바뀌는 내용은 확인할 공식 창구를 함께 적습니다.</li>
+        <li>특정 금융상품이나 제품을 팔기 위한 글은 쓰지 않습니다.</li>
+        <li>틀린 내용이 있으면 고칩니다. 제보는 아래 메일로 보내주세요.</li>
+      </ul>
+      <h2>운영 방식</h2>
+      <p>글은 직접 자료를 확인하고 정리해 작성하며, 광고(Google 애드센스)로 운영비를 충당합니다. 광고가 글의 내용에 영향을 주지 않습니다.</p>
+      <p>문의: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    </Page>
   );
 }
