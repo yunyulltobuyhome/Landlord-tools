@@ -14,8 +14,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const p = getPost(params.slug);
   if (!p) return {};
   return {
-    title: p.title,
+    title: { absolute: p.title },
     description: p.description,
+    keywords: p.tags,
     alternates: { canonical: `/posts/${p.slug}/` },
     openGraph: {
       type: "article",
@@ -44,6 +45,9 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       datePublished: p.date,
       dateModified: p.date,
       inLanguage: "ko-KR",
+      keywords: p.tags.join(", "),
+      articleSection: c.name,
+      wordCount: p.chars,
       mainEntityOfPage: url,
       author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
       publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
