@@ -78,6 +78,13 @@ export default function PostPage({ params }: { params: { slug: string } }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.cover} alt={p.coverAlt} width={1200} height={630} fetchPriority="high" className="w-full h-auto mt-8" style={{ border: "1px solid var(--line)", borderRadius: 6 }} />
 
+        {p.summary && (
+          <div className="mt-8 p-5" style={{ background: "#fff", border: "1px solid var(--line)", borderLeft: `5px solid ${c.color}`, borderRadius: 6 }}>
+            <p className="font-bold text-[15px]" style={{ color: c.color }}>핵심 요약</p>
+            <p className="mt-1 text-[16px] leading-relaxed">{p.summary}</p>
+          </div>
+        )}
+
         {p.toc.length > 2 && (
           <nav aria-label="목차" className="mt-8 p-5 text-[15px]" style={{ border: "1px solid var(--line)", borderRadius: 6, background: "#fff" }}>
             <p className="font-bold mb-2">이 글의 순서</p>

@@ -7,6 +7,7 @@ export type Post = {
   slug: string;
   title: string;
   description: string;
+  summary: string;
   category: CategoryKey;
   date: string;
   cover: string;
@@ -66,6 +67,7 @@ export function getAllPosts(): Post[] {
       slug,
       title: meta.title,
       description: meta.description,
+      summary: meta.summary || "",
       category: meta.category as CategoryKey,
       date: meta.date,
       cover: `/images/posts/${slug}/cover.png`,

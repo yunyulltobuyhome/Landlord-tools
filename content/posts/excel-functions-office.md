@@ -3,6 +3,7 @@ title: 직장인 엑셀 함수 7개만 알아도 야근이 줄어듭니다
 description: SUMIFS, COUNTIF, IF, VLOOKUP·XLOOKUP, 피벗 테이블까지 실무에서 가장 많이 쓰는 엑셀 기능을 예시 표와 함께 정리했습니다.
 category: it
 date: 2026-12-01
+summary: SUM, SUMIFS, COUNTIF, IF, VLOOKUP·XLOOKUP, 피벗 테이블, 중복 제거 일곱 가지만 익혀도 반복 작업이 크게 줄어듭니다.
 tags: 엑셀, 엑셀함수, VLOOKUP, 피벗테이블, 업무효율
 coverAlt: 엑셀 표와 함수 기호가 그려진 표지 이미지
 ---
