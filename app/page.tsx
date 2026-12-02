@@ -12,6 +12,7 @@ export default function Home() {
     url: SITE_URL,
     inLanguage: "ko-KR",
     description: SITE_DESCRIPTION,
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/icon.png` },
   };
   return (
     <div className="wrap pt-14">
@@ -37,9 +38,28 @@ export default function Home() {
       <section className="mt-14">
         <h2 className="text-xl font-bold mb-6">최근 글</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-          {posts.map((p) => <PostCard key={p.slug} post={p} />)}
+          {posts.slice(0, 6).map((p) => <PostCard key={p.slug} post={p} />)}
         </div>
       </section>
+
+      {(Object.keys(CATEGORIES) as CategoryKey[]).map((k) => {
+        const list = posts.filter((p) => p.category === k);
+        return (
+          <section key={k} className="mt-20">
+            <div className="flex items-baseline justify-between mb-6" style={{ borderBottom: "1px solid var(--line)", paddingBottom: 10 }}>
+              <h2 className="text-xl font-bold" style={{ color: CATEGORIES[k].color }}>{CATEGORIES[k].name}</h2>
+              <Link href={`/category/${k}/`} className="text-sm font-medium no-underline hover:underline" style={{ color: "var(--sub)" }}>
+                전체 {list.length}편 보기 ›
+              </Link>
+            </div>
+            <ul className="grid md:grid-cols-2 gap-x-10 gap-y-3 text-[16px]">
+              {list.map((p) => (
+                <li key={p.slug}><Link href={`/posts/${p.slug}/`} className="hover:underline">{p.title}</Link></li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </div>
   );
 }

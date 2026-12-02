@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Page from "@/components/Page";
+import { pageMeta } from "@/lib/meta";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "개인정보처리방침",
-  description: "수집하는 정보, 쿠키와 광고, 이용자의 선택권 안내.",
-  alternates: { canonical: "/privacy/" },
-};
+export const metadata: Metadata = pageMeta({ title: "개인정보처리방침", description: "수집하는 정보, 쿠키와 광고, 이용자의 선택권 안내.", path: "/privacy/" });
 
 export default function Privacy() {
   return (

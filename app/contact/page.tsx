@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Page from "@/components/Page";
+import { pageMeta } from "@/lib/meta";
 import { CONTACT_EMAIL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "문의하기",
-  description: "글 오류 제보와 문의 방법 안내.",
-  alternates: { canonical: "/contact/" },
-};
+export const metadata: Metadata = pageMeta({ title: "문의하기", description: "글 오류 제보와 문의 방법 안내.", path: "/contact/" });
 
 export default function Contact() {
   return (

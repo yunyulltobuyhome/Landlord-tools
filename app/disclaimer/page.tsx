@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import Page from "@/components/Page";
+import { pageMeta } from "@/lib/meta";
 
-export const metadata: Metadata = {
-  title: "이용 안내 및 면책",
-  description: "블로그 글의 성격과 이용 시 유의할 점.",
-  alternates: { canonical: "/disclaimer/" },
-};
+export const metadata: Metadata = pageMeta({ title: "이용 안내 및 면책", description: "블로그 글의 성격과 이용 시 유의할 점.", path: "/disclaimer/" });
 
 export default function Disclaimer() {
   return (

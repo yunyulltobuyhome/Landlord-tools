@@ -76,7 +76,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
         <p className="mt-3 text-sm" style={{ color: "var(--sub)" }}>{formatDate(p.date)} · 읽는 데 약 {p.minutes}분</p>
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.cover} alt={p.coverAlt} width={1200} height={630} className="w-full h-auto mt-8" style={{ border: "1px solid var(--line)", borderRadius: 6 }} />
+        <img src={p.cover} alt={p.coverAlt} width={1200} height={630} fetchPriority="high" className="w-full h-auto mt-8" style={{ border: "1px solid var(--line)", borderRadius: 6 }} />
 
         {p.toc.length > 2 && (
           <nav aria-label="목차" className="mt-8 p-5 text-[15px]" style={{ border: "1px solid var(--line)", borderRadius: 6, background: "#fff" }}>

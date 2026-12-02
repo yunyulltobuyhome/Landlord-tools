@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Page from "@/components/Page";
+import { pageMeta } from "@/lib/meta";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "블로그 소개",
-  description: `${SITE_NAME}이 어떤 글을 어떤 기준으로 쓰는지 소개합니다.`,
-  alternates: { canonical: "/about/" },
-};
+export const metadata: Metadata = pageMeta({ title: "블로그 소개", description: `${SITE_NAME}이 어떤 글을 어떤 기준으로 쓰는지 소개합니다.`, path: "/about/" });
 
 export default function About() {
   return (

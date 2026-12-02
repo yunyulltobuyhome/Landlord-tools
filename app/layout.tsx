@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/noto-sans-kr";
 import "./globals.css";
+import { DEFAULT_OG } from "@/lib/meta";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { ADSENSE_CLIENT, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
@@ -15,12 +16,18 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     siteName: SITE_NAME,
     url: SITE_URL,
-    title: SITE_NAME,
+    images: [DEFAULT_OG],
+    title: `${SITE_NAME} - ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: ["/og-default.png"] },
+  formatDetection: { telephone: false },
   other: { "google-adsense-account": ADSENSE_CLIENT },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
