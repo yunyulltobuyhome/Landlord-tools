@@ -1,9 +1,9 @@
-export const SITE_URL = "https://golandlordtools.com";
+export const SITE_URL = "https://lifegongsik.com";
 export const SITE_NAME = "생활공식";
 export const SITE_TAGLINE = "돈, IT, 살림을 숫자로 따져보는 생활 정보";
 export const SITE_DESCRIPTION =
   "통장 관리, 연말정산, 컴퓨터·스마트폰 문제 해결, 이사와 집 관리까지. 숫자와 순서로 정리한 생활 정보 블로그입니다.";
-export const CONTACT_EMAIL = "hello@golandlordtools.com";
+export const CONTACT_EMAIL = "hello@lifegongsik.com";
 export const ADSENSE_CLIENT = "ca-pub-6079116585044991";
 
 export type CategoryKey = "money" | "it" | "life";

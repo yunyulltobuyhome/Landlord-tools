@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 
 const KEY = "c22dca5c6a3e9f6c924c77806d9962a7";
-const HOST = "golandlordtools.com";
+const HOST = "lifegongsik.com";
 
 try {
   if (process.env.CF_PAGES !== "1" || process.env.CF_PAGES_BRANCH !== "main") {
