@@ -15,6 +15,7 @@ export type Post = {
   coverAlt: string;
   tags: string[];
   html: string;
+  segments: { html?: string; calc?: string }[];
   toc: { id: string; text: string }[];
   minutes: number;
   chars: number;
@@ -63,6 +64,10 @@ export function getAllPosts(): Post[] {
         title ? `<figcaption>${title}</figcaption>` : ""
       }</figure>`;
     const html = marked.parse(body, { renderer, async: false }) as string;
+    const segments = html
+      .split(/<!--\s*calc:([a-z0-9-]+)\s*-->/)
+      .map((part, i) => (i % 2 ? { calc: part } : { html: part }))
+      .filter((s) => s.calc || (s.html && s.html.trim()));
     const chars = body.replace(/\s/g, "").length;
     return {
       slug,
@@ -76,6 +81,7 @@ export function getAllPosts(): Post[] {
       coverAlt: meta.coverAlt || meta.title,
       tags: (meta.tags || "").split(",").map((s) => s.trim()).filter(Boolean),
       html,
+      segments,
       toc,
       chars,
       minutes: Math.max(1, Math.round(chars / 500)),

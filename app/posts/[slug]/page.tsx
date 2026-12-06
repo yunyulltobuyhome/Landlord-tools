@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PostCard from "@/components/PostCard";
+import Calculator from "@/components/calc/Calculator";
 import { formatDate, getAllPosts, getPost, getRelated } from "@/lib/posts";
 import { CATEGORIES, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -96,7 +97,11 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           </nav>
         )}
 
-        <div className="prose mt-8" dangerouslySetInnerHTML={{ __html: p.html }} />
+        <div className="mt-8">
+          {p.segments.map((s, i) =>
+            s.calc ? <Calculator key={i} name={s.calc} /> : <div key={i} className="prose" dangerouslySetInnerHTML={{ __html: s.html! }} />,
+          )}
+        </div>
 
         {p.sources.length > 0 && (
           <section className="mt-12" aria-label="참고 자료">
