@@ -4,6 +4,7 @@ description: 메모리 16GB, SSD 용량, 화면·무게·배터리 순으로 일
 category: it
 date: 2026-12-01
 summary: 일반 사용이라면 메모리 16GB, SSD 512GB, 화면·무게·배터리 순으로 확인하세요. 메모리가 온보드(확장 불가)인지가 가장 중요합니다.
+sources: 한국소비자원|https://www.kca.go.kr
 tags: 노트북추천, 노트북구매, 메모리, SSD
 coverAlt: 노트북 사양 체크리스트가 그려진 구매 가이드 표지 이미지
 ---

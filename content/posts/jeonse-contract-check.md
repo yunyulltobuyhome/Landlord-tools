@@ -4,6 +4,7 @@ description: 등기부등본 표제부·갑구·을구에서 봐야 할 항목, 
 category: life
 date: 2026-12-01
 summary: 계약 직전과 잔금 직전 두 번 등기부등본을 확인하세요. 소유자 일치, 압류 여부, 선순위 근저당과 내 보증금의 합이 시세의 몇 %인지가 핵심입니다.
+sources: 인터넷등기소|https://www.iros.go.kr ;; 국토교통부 실거래가 공개시스템|https://rt.molit.go.kr ;; 주택도시보증공사(HUG)|https://www.khug.or.kr ;; 한국주택금융공사(HF)|https://www.hf.go.kr ;; 서울보증보험(SGI)|https://www.sgic.co.kr ;; 대한법률구조공단|https://www.klac.or.kr ;; 국가법령정보센터|https://www.law.go.kr
 tags: 전세, 월세, 등기부등본, 계약, 보증금
 coverAlt: 등기부등본 서류와 돋보기가 그려진 계약 확인 표지 이미지
 ---

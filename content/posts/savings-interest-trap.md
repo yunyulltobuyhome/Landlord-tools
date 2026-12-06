@@ -4,6 +4,7 @@ description: 월 100만원씩 1년 적금하면 연 5%여도 이자가 예금의
 category: money
 date: 2026-12-01
 summary: 적금 연 5%는 각 납입금이 묶인 기간 기준이라, 월 100만원씩 12개월 넣으면 세전 이자가 32만 5천원입니다. 같은 5% 예금 이자 60만원의 절반 남짓입니다.
+sources: 금융감독원 금융소비자 정보포털 파인|https://fine.fss.or.kr ;; 예금보험공사|https://www.kdic.or.kr
 tags: 적금, 예금, 이자계산, 금리
 coverAlt: 적금 통장과 계산기가 그려진 이자 계산 표지 이미지
 ---

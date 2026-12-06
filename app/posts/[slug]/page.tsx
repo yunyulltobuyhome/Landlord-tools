@@ -98,6 +98,26 @@ export default function PostPage({ params }: { params: { slug: string } }) {
 
         <div className="prose mt-8" dangerouslySetInnerHTML={{ __html: p.html }} />
 
+        {p.sources.length > 0 && (
+          <section className="mt-12" aria-label="참고 자료">
+            <h2 className="text-lg font-bold">참고 자료</h2>
+            <p className="mt-2 text-sm" style={{ color: "var(--sub)" }}>
+              제도와 수치는 바뀔 수 있으니 아래 공식 사이트에서 최신 내용을 확인하세요.
+            </p>
+            <ul className="mt-3 space-y-1 text-[15px] list-disc pl-5">
+              {p.sources.map((s) => (
+                <li key={s.url}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: "var(--it)" }}>{s.name}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <p className="mt-8 text-sm" style={{ color: "var(--sub)" }}>
+          {formatDate(p.date)} 기준으로 작성했습니다. 틀린 내용을 발견하면 <Link href="/contact/" className="underline">문의 페이지</Link>로 알려주세요.
+        </p>
+
         {p.category === "money" && (
           <p className="mt-10 p-4 text-sm leading-relaxed" style={{ background: "#f1eee6", borderRadius: 6, color: "#3d4047" }}>
             이 글은 일반적인 정보 제공용이며 특정 금융상품의 가입이나 투자를 권유하지 않습니다. 세율·한도·금리 등은 해마다 바뀔 수 있으니 결정 전에 국세청, 금융감독원 등 공식 자료와 가입 기관의 최신 안내를 꼭 확인하세요.

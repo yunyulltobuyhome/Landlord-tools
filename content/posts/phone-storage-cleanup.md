@@ -4,6 +4,7 @@ description: 사진·영상, 메신저 미디어, 앱 캐시, 안 쓰는 앱 순
 category: it
 date: 2026-12-01
 summary: 사진·동영상, 메신저 파일, 앱 캐시, 안 쓰는 앱 순으로 큰 항목부터 정리하고, 지우기 전에 백업이 끝났는지 꼭 확인하세요.
+sources: Apple 지원|https://support.apple.com/ko-kr ;; 삼성전자 서비스|https://www.samsung.com/sec/support/
 tags: 스마트폰, 저장공간, 용량정리, 백업
 coverAlt: 저장공간이 가득 찬 스마트폰 표지 이미지
 ---

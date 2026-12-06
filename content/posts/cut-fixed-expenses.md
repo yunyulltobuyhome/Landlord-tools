@@ -4,6 +4,7 @@ description: 한 번만 정리하면 계속 효과가 나는 고정지출을 구
 category: money
 date: 2026-12-01
 summary: 구독, 통신, 보험 순서로 점검하세요. 월 4만 5천원 구독도 1년이면 50만원이 넘고, 줄인 금액은 바로 저축으로 자동이체하는 게 핵심입니다.
+sources: 내보험다보여|https://cont.insure.or.kr ;; 금융감독원 금융소비자 정보포털 파인|https://fine.fss.or.kr
 tags: 고정지출, 구독, 통신비, 보험
 coverAlt: 구독 항목 목록이 그려진 고정지출 점검 표지 이미지
 ---

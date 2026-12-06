@@ -4,6 +4,7 @@ description: 가습기 물때와 곰팡이를 막는 매일 관리법, 구연산
 category: life
 date: 2026-12-06
 summary: 가습기는 매일 물을 갈고 통을 헹궈 말리며, 주기적으로 물때를 제거해야 합니다. 물통에 살균제나 방향제를 넣지 말고 습도는 40~60%에 맞추세요.
+sources: 한국소비자원|https://www.kca.go.kr ;; 환경부|https://www.me.go.kr
 tags: 가습기청소, 가습기세척, 구연산, 겨울건조, 습도
 coverAlt: 가습기와 물방울이 그려진 가습기 청소 표지 이미지
 ---

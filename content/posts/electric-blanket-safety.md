@@ -4,6 +4,7 @@ description: 전기장판·전기히터를 쓸 때 저온화상이 생기는 조
 category: life
 date: 2026-12-02
 summary: 저온화상은 낮은 온도에 오래 닿아 생깁니다. 잘 때는 끄거나 최저로 하고, 접어 쓰지 말고, 오래된 제품은 교체하고, 전열기구는 단독 콘센트에 꽂으세요.
+sources: 소방청|https://www.nfa.go.kr ;; 제품안전정보센터|https://www.safetykorea.kr ;; 한국소비자원|https://www.kca.go.kr
 tags: 전기장판, 저온화상, 전기히터, 화재예방, 겨울
 coverAlt: 전기장판과 경고 표시가 그려진 겨울철 안전 표지 이미지
 ---

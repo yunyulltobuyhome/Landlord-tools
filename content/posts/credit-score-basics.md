@@ -4,6 +4,7 @@ description: 신용점수가 어떻게 매겨지는지, 올리는 데 도움이 
 category: money
 date: 2026-12-06
 summary: 신용점수에 가장 큰 영향은 연체 여부입니다. 카드 한도를 적게 쓰고, 불필요한 대출을 줄이고, 본인 조회는 점수에 영향이 없으니 정기적으로 확인하세요.
+sources: 올크레딧(KCB)|https://www.allcredit.co.kr ;; NICE지키미|https://www.credit.co.kr ;; 신용회복위원회|https://www.ccrs.or.kr ;; 금융감독원|https://www.fss.or.kr
 tags: 신용점수, 신용등급, 신용관리, 연체, 카드한도
 coverAlt: 게이지와 점수가 그려진 신용점수 표지 이미지
 ---

@@ -8,6 +8,7 @@ export type Post = {
   title: string;
   description: string;
   summary: string;
+  sources: { name: string; url: string }[];
   category: CategoryKey;
   date: string;
   cover: string;
@@ -68,6 +69,7 @@ export function getAllPosts(): Post[] {
       title: meta.title,
       description: meta.description,
       summary: meta.summary || "",
+      sources: (meta.sources || "").split(";;").map((s) => s.trim()).filter(Boolean).map((s) => { const [name, url] = s.split("|"); return { name: name.trim(), url: url.trim() }; }),
       category: meta.category as CategoryKey,
       date: meta.date,
       cover: `/images/posts/${slug}/cover.png`,

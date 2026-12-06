@@ -4,6 +4,7 @@ description: 실내 온도, 외출 모드, 창문 단열, 배관 점검, 온수 
 category: life
 date: 2026-12-01
 summary: 실내 온도 20℃ 안팎, 창문·문틈 단열, 외출 모드, 배관 점검, 온수 온도 조절 순서로 줄이세요. 가스 사용량(㎥)을 매달 비교하면 효과가 보입니다.
+sources: 한국에너지공단|https://www.energy.or.kr ;; 에너지바우처|https://www.energyvoucher.co.kr ;; 정부24|https://www.gov.kr
 tags: 난방비, 보일러, 단열, 겨울, 절약
 coverAlt: 보일러와 온도계가 그려진 난방비 절약 표지 이미지
 ---

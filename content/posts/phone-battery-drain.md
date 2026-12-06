@@ -4,6 +4,7 @@ description: 배터리 사용량 확인법, 화면 밝기와 위치 서비스, �
 category: it
 date: 2026-12-01
 summary: 배터리 사용량부터 확인한 뒤 화면, 백그라운드, 위치 설정을 줄이고 충전은 20~80%를 권장합니다. 성능이 크게 떨어졌다면 공식 센터에서 교체하세요.
+sources: Apple 지원|https://support.apple.com/ko-kr ;; 삼성전자 서비스|https://www.samsung.com/sec/support/
 tags: 배터리, 스마트폰, 배터리절약, 배터리교체
 coverAlt: 배터리 아이콘이 그려진 스마트폰 배터리 점검 표지 이미지
 ---

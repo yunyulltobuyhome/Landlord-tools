@@ -4,6 +4,7 @@ description: 재부팅부터 작업관리자, 시작프로그램, 저장공간, 
 category: it
 date: 2026-12-01
 summary: 재부팅, 작업관리자, 시작프로그램, 저장공간, 악성코드, 발열, 하드웨어 교체 순으로 비용이 적게 드는 것부터 확인하세요. 하드디스크라면 SSD 교체 효과가 가장 큽니다.
+sources: 마이크로소프트 지원|https://support.microsoft.com/ko-kr
 tags: 컴퓨터느림, 윈도우, 작업관리자, SSD
 coverAlt: 모니터와 느림 표시가 그려진 컴퓨터 점검 표지 이미지
 ---

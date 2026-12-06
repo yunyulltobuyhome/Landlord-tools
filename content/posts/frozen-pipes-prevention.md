@@ -4,6 +4,7 @@ description: 계량기함 보온, 한파 때 수도꼭지 관리, 얼었을 때 
 category: life
 date: 2026-12-01
 summary: 계량기함 보온, 한파 날 밤 수도꼭지 가늘게 틀기, 보일러 외출 모드 유지가 기본입니다. 얼었으면 미지근한 물로, 터졌으면 메인 밸브부터 잠그세요.
+sources: 기상청|https://www.kma.go.kr ;; 정부24|https://www.gov.kr
 tags: 동파, 수도계량기, 한파, 보일러동파
 coverAlt: 얼어붙은 수도 계량기와 눈송이가 그려진 동파 예방 표지 이미지
 ---

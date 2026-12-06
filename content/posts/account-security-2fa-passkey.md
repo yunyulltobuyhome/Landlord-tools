@@ -4,6 +4,7 @@ description: 비밀번호 재사용을 줄이고 2단계 인증, 패스키, 복�
 category: it
 date: 2026-12-01
 summary: 이메일 계정부터 길고 고유한 비밀번호와 2단계 인증을 켜고, 가능하면 패스키를 쓰세요. 복구 코드는 폰 밖에 보관합니다.
+sources: Google 계정 보안|https://myaccount.google.com/security ;; KISA 보호나라|https://www.boho.or.kr
 tags: 계정보안, 2단계인증, 패스키, 비밀번호
 coverAlt: 자물쇠가 그려진 계정 보안 표지 이미지
 ---

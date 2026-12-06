@@ -4,6 +4,7 @@ description: 카드 소득공제의 25% 문턱과 공제율 차이를 총급여 
 category: money
 date: 2026-12-01
 summary: 카드 공제는 총급여 25% 초과분부터 적용됩니다. 신용카드로 문턱을 채운 뒤 체크카드를 쓰면 공제액이 커지며, 예시에서는 150만원과 300만원으로 갈렸습니다.
+sources: 홈택스|https://www.hometax.go.kr ;; 국세청|https://www.nts.go.kr
 tags: 카드공제, 체크카드, 신용카드, 연말정산, 소득공제
 coverAlt: 카드와 퍼센트 표시가 그려진 카드 소득공제 표지 이미지
 ---

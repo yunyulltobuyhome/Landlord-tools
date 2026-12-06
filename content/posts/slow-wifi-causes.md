@@ -4,6 +4,7 @@ description: 유선과 무선 속도 비교로 원인을 나누고, 2.4GHz·5GHz
 category: it
 date: 2026-12-01
 summary: 유선으로 먼저 속도를 재면 회선 문제인지 무선 문제인지 갈립니다. 무선만 느리다면 공유기 위치, 2.4GHz·5GHz, 채널, 구형 LAN 케이블을 점검하세요.
+sources: 한국인터넷진흥원(KISA)|https://www.kisa.or.kr
 tags: 와이파이, 공유기, 인터넷속도, 랜선
 coverAlt: 와이파이 신호 아이콘이 그려진 인터넷 속도 점검 표지 이미지
 ---

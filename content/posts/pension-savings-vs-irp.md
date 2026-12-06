@@ -4,6 +4,7 @@ description: 연금저축과 IRP의 가입 대상, 납입 한도, 세액공제 �
 category: money
 date: 2026-12-01
 summary: 연금저축 600만원, IRP 합산 900만원까지 세액공제를 받습니다. 중도 해지하면 기타소득세가 붙으니 비상금을 먼저 확보한 뒤 넣으세요.
+sources: 국세청|https://www.nts.go.kr ;; 통합연금포털|https://100lifeplan.fss.or.kr ;; 금융감독원 금융소비자 정보포털 파인|https://fine.fss.or.kr
 tags: 연금저축, IRP, 세액공제, 노후준비
 coverAlt: 연금저축과 IRP 비교표가 그려진 표지 이미지
 ---

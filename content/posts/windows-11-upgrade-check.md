@@ -4,6 +4,7 @@ description: PC 상태 검사 앱과 TPM 2.0, 보안 부팅 설정 확인법, �
 category: it
 date: 2026-12-06
 summary: Windows 10 지원은 2025년 10월 14일에 종료됐습니다. 설정에서 업그레이드 가능 여부를 먼저 확인하고, TPM 2.0이 꺼져 있다면 BIOS에서 켜 보세요. 안 되면 교체나 다른 OS를 고려합니다.
+sources: Windows 11 사양 안내|https://www.microsoft.com/ko-kr/windows/windows-11-specifications ;; 마이크로소프트 지원|https://support.microsoft.com/ko-kr
 tags: 윈도우11, 윈도우10종료, TPM, 업그레이드, PC보안
 coverAlt: 윈도우 창과 체크 표시가 그려진 윈도우 11 업그레이드 확인 표지 이미지
 ---

@@ -4,6 +4,7 @@ description: 크롬 작업 관리자로 느려지는 원인을 찾고 확장 프
 category: it
 date: 2026-12-02
 summary: Shift+Esc로 크롬 작업 관리자를 열어 범인을 찾고, 안 쓰는 확장 프로그램 제거와 메모리 절약 기능부터 쓰세요.
+sources: Chrome 도움말|https://support.google.com/chrome
 tags: 크롬느림, 확장프로그램, 브라우저, 메모리
 coverAlt: 브라우저 창과 확장 프로그램 아이콘이 그려진 크롬 점검 표지 이미지
 ---

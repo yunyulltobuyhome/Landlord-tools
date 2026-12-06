@@ -4,6 +4,7 @@ description: SUMIFS, COUNTIF, IF, VLOOKUP·XLOOKUP, 피벗 테이블까지 실�
 category: it
 date: 2026-12-01
 summary: SUM, SUMIFS, COUNTIF, IF, VLOOKUP·XLOOKUP, 피벗 테이블, 중복 제거 일곱 가지만 익혀도 반복 작업이 크게 줄어듭니다.
+sources: Microsoft Excel 지원|https://support.microsoft.com/ko-kr/excel
 tags: 엑셀, 엑셀함수, VLOOKUP, 피벗테이블, 업무효율
 coverAlt: 엑셀 표와 함수 기호가 그려진 표지 이미지
 ---

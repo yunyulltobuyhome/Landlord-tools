@@ -4,6 +4,7 @@ description: 송금했거나 링크를 눌렀을 때 지급정지, 신고, 명�
 category: it
 date: 2026-12-01
 summary: 송금했다면 해당 금융회사에 지급정지 요청, 112 신고, 증거 보관 순서입니다. 링크를 눌렀다면 다른 기기에서 비밀번호부터 바꾸고 의심 앱을 지우세요.
+sources: 금융감독원|https://www.fss.or.kr ;; 경찰청 사이버범죄 신고시스템|https://ecrm.police.go.kr ;; 한국인터넷진흥원(KISA)|https://www.kisa.or.kr ;; 엠세이퍼|https://www.msafer.or.kr
 tags: 보이스피싱, 스미싱, 지급정지, 피싱신고
 coverAlt: 경고 표시가 뜬 스마트폰이 그려진 피싱 대응 표지 이미지
 ---

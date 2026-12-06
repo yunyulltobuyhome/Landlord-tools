@@ -4,6 +4,7 @@ description: 이사 한 달 전부터 입주 후 14일까지 해야 할 일을 �
 category: life
 date: 2026-12-01
 summary: 이사 당일 전입신고와 확정일자를 함께 처리하세요. 전입신고는 14일 이내에 해야 하고, 대항력은 신고 다음 날 0시부터 생깁니다.
+sources: 정부24|https://www.gov.kr ;; 인터넷등기소|https://www.iros.go.kr ;; 국가법령정보센터|https://www.law.go.kr
 tags: 이사, 전입신고, 확정일자, 체크리스트, 계약
 coverAlt: 집과 이삿짐 상자가 그려진 이사 체크리스트 표지 이미지
 ---

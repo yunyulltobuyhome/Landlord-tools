@@ -4,6 +4,7 @@ description: 소득공제와 세액공제가 절세액에 어떻게 다른지 �
 category: money
 date: 2026-12-01
 summary: 소득공제는 내 세율만큼, 세액공제는 정해진 비율만큼 세금을 줄입니다. 12월에는 카드 사용액, 연금저축·IRP 납입, 부양가족 요건, 영수증을 점검하세요.
+sources: 홈택스|https://www.hometax.go.kr ;; 국세청|https://www.nts.go.kr
 tags: 연말정산, 소득공제, 세액공제, 연금저축
 coverAlt: 영수증과 계산기가 그려진 연말정산 표지 이미지
 ---
