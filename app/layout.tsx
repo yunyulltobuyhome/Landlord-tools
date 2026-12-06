@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/og-default.png"] },
   formatDetection: { telephone: false },
-  other: { "google-adsense-account": ADSENSE_CLIENT, "naver-site-verification": "f887d3c03090d58341de7c04870fc86f35daac7c" },
+  other: { "google-adsense-account": ADSENSE_CLIENT, "naver-site-verification": "81f516cb0dee7f9665d5ea5df4d6da90c672f20e" },
   robots: {
     index: true,
     follow: true,
