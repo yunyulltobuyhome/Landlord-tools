@@ -1,0 +1,88 @@
+// 사용법: node scripts/images/render.js [slug]   (slug를 빼면 전체 글을 다시 그림)
+// 표지(cover.png, 1200x630)와 도표(fig-1.png, 1200x675)를 public/images/posts/<slug>/ 에 만듭니다.
+// 새 글을 쓰면 figs.js에 도표 정의를, icons.js에 아이콘을 추가하세요.
+const { chromium } = require("playwright");
+const fs = require("fs"), path = require("path");
+const ROOT = path.resolve(__dirname, "..", "..");
+const SP = require("os").tmpdir();
+const icons = require("./icons.js");
+const figs = require("./figs.js");
+const CAT = { money:{n:"재테크",c:"#0f8a5f",l:"#dff3ea",bg:"#e9f7f0"}, it:{n:"IT·테크",c:"#3182f6",l:"#e1edfe",bg:"#ebf3ff"}, life:{n:"생활 꿀팁",c:"#d9730d",l:"#fdebd6",bg:"#fff3e6"} };
+const css = `@import url("file://${ROOT}/node_modules/pretendard/dist/web/variable/pretendardvariable.css");
+*{box-sizing:border-box;margin:0}body{font-family:"Pretendard Variable";word-break:keep-all;color:#191f28;letter-spacing:-0.02em}`;
+const fmt = n => n.toLocaleString("ko-KR");
+
+function posts() {
+  return fs.readdirSync(`${ROOT}/content/posts`).filter(f=>f.endsWith(".md")).map(f=>{
+    const raw = fs.readFileSync(`${ROOT}/content/posts/${f}`,"utf8");
+    const m = (k)=> (raw.match(new RegExp(`^${k}: (.*)$`,"m"))||[])[1];
+    return { slug:f.replace(".md",""), title:m("title"), cat:m("category") };
+  });
+}
+function coverHTML(p){
+  const c = CAT[p.cat]; const ic = icons(c.c,c.l)[p.slug] || "";
+  return `<html><head><style>${css}
+  body{width:1200px;height:630px;background:${c.bg};position:relative;overflow:hidden}
+  .cat{position:absolute;left:56px;top:52px;font-size:26px;font-weight:700;color:${c.c};background:#fff;padding:8px 20px;border-radius:999px}
+  .site{position:absolute;left:58px;bottom:48px;font-size:24px;font-weight:800;color:${c.c};opacity:.55}
+  .ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:330px;height:330px;background:#fff;border-radius:72px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px -20px ${c.c}55}
+  </style></head><body><div class="cat">${c.n}</div><div class="site">생활공식</div>
+  <div class="ic"><svg viewBox="0 0 240 240" width="250" height="250">${ic}</svg></div></body></html>`;
+}
+function head(spec, color){ return `<div style="position:absolute;left:60px;top:44px;font-size:38px;font-weight:800;letter-spacing:-0.02em">${spec.title}</div><div style="position:absolute;left:60px;top:104px;width:60px;height:5px;background:${color}"></div>`; }
+function foot(spec){ return `<div style="position:absolute;left:60px;bottom:28px;font-size:20px;color:#7a7f89">${spec.note?spec.note+" · ":""}생활공식</div>`; }
+function figHTML(p, spec){
+  const W=1200,H=675; let body="";
+  if(spec.type==="stack"){
+    let x=60; const tw=1080;
+    const segs = spec.items.map(it=>{ const w=Math.round(tw*it.v/spec.total); const s=`<div style="position:absolute;left:${x}px;top:230px;width:${w-4}px;height:150px;background:${it.c};color:#fff;font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center">${it.v>=30?it.v:""}</div>`; x+=w; return s; }).join("");
+    const legend = spec.items.map((it,i)=>`<div style="position:absolute;left:${60+i*270}px;top:430px"><div style="display:flex;align-items:center;gap:10px"><span style="width:20px;height:20px;background:${it.c};display:inline-block"></span><span style="font-size:30px;font-weight:700">${it.l}</span></div><div style="font-size:26px;color:#5d6169;margin-top:6px;padding-left:30px">${it.v}${spec.unit} · ${Math.round(it.v/spec.total*100)}%</div></div>`).join("");
+    body = `<div style="position:absolute;left:60px;top:170px;font-size:26px;color:#5d6169">합계 ${spec.total}${spec.unit}</div>${segs}${legend}`;
+  }
+  if(spec.type==="bars"){
+    const n=spec.groups.length, area={x:90,y:170,w:1020,h:320}, max=Math.max(...spec.groups.flatMap(g=>g.v))*1.15;
+    const gw=area.w/n; const bw=Math.min(90, (gw-60)/spec.series.length);
+    let svg=""; spec.groups.forEach((g,i)=>{ const cx=area.x+gw*i+gw/2; g.v.forEach((v,j)=>{ const h=v/max*area.h; const bx=cx - (spec.series.length*bw)/2 + j*bw + (j? 0:0); svg+=`<rect x="${bx}" y="${area.y+area.h-h}" width="${bw-6}" height="${h}" fill="${g.c||spec.colors[j]}"/><text x="${bx+(bw-6)/2}" y="${area.y+area.h-h-12}" font-size="28" font-weight="700" text-anchor="middle" font-family="Pretendard Variable">${fmt(v)}</text>`;});
+      g.l.split("\n").forEach((t,k)=>{ svg+=`<text x="${cx}" y="${area.y+area.h+40+k*32}" font-size="26" text-anchor="middle" fill="#3d4047" font-family="Pretendard Variable">${t}</text>`;}); });
+    svg+=`<line x1="${area.x-10}" x2="${area.x+area.w}" y1="${area.y+area.h}" y2="${area.y+area.h}" stroke="#c9c5ba" stroke-width="2"/>`;
+    const lg = spec.series.length>1 ? spec.series.map((s,i)=>`<span style="margin-right:30px;font-size:24px"><span style="display:inline-block;width:18px;height:18px;background:${spec.colors[i]};margin-right:8px"></span>${s}</span>`).join(""):"";
+    body = `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0">${svg}</svg><div style="position:absolute;right:60px;top:60px">${lg}</div><div style="position:absolute;left:60px;top:132px;font-size:22px;color:#7a7f89">단위: ${spec.unit}</div>`;
+  }
+  if(spec.type==="line"){
+    const area={x:130,y:170,w:940,h:360}; const all=spec.series.flatMap(s=>s.v); const max=Math.ceil(Math.max(...all)/1000)*1000; const xs=spec.xs; const X=i=>area.x+area.w*i/(xs.length-1); const Y=v=>area.y+area.h-v/max*area.h;
+    let svg=""; for(let g=0;g<=max;g+=1000){ svg+=`<line x1="${area.x}" x2="${area.x+area.w}" y1="${Y(g)}" y2="${Y(g)}" stroke="#e7e4dc"/><text x="${area.x-14}" y="${Y(g)+8}" font-size="22" text-anchor="end" fill="#7a7f89" font-family="Pretendard Variable">${fmt(g)}</text>`; }
+    xs.forEach((x,i)=>{ svg+=`<text x="${X(i)}" y="${area.y+area.h+40}" font-size="24" text-anchor="middle" fill="#3d4047" font-family="Pretendard Variable">${x}${spec.xlabel}</text>`; });
+    spec.series.forEach(s=>{ svg+=`<polyline fill="none" stroke="${s.c}" stroke-width="6" points="${s.v.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`+s.v.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="7" fill="${s.c}"/>`).join(""); const last=s.v[s.v.length-1]; svg+=`<text x="${X(xs.length-1)-10}" y="${Y(last)-18}" font-size="28" font-weight="800" text-anchor="end" fill="${s.c}" font-family="Pretendard Variable">${s.l} ${fmt(last)}</text>`;});
+    body=`<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0">${svg}</svg><div style="position:absolute;left:60px;top:132px;font-size:22px;color:#7a7f89">단위: ${spec.unit}</div>`;
+  }
+  if(spec.type==="hbars"){
+    const max=Math.max(...spec.items.map(i=>i.m)); const rows=spec.items.map((it,i)=>`<div style="position:absolute;left:60px;top:${160+i*72}px;width:1080px;height:56px"><div style="position:absolute;left:0;top:10px;font-size:28px;width:200px">${it.l}</div><div style="position:absolute;left:210px;top:6px;height:44px;width:${Math.round(520*it.m/max)}px;background:${spec.color}"></div><div style="position:absolute;left:${210+Math.round(520*it.m/max)+16}px;top:8px;font-size:26px;font-weight:700">${fmt(it.m)}원 <span style="font-weight:400;color:#7a7f89">(연 ${fmt(it.m*12)}원)</span></div></div>`).join("");
+    body = rows + `<div style="position:absolute;left:60px;top:520px;width:1080px;padding:16px 28px;background:#e6f1ec;font-size:34px;font-weight:800;color:#14503c">${spec.total}</div>`;
+  }
+  if(spec.type==="steps"){
+    const cols=spec.cols, gap=24, cw=(1080-gap*(cols-1))/cols, rowsN=Math.ceil(spec.items.length/cols), top=160, ch=spec.warn?(rowsN>1?190:260):(rowsN>1?210:300);
+    body = spec.items.map((it,i)=>{ const r=Math.floor(i/cols), c=i%cols; return `<div style="position:absolute;left:${60+c*(cw+gap)}px;top:${top+r*(ch+gap)}px;width:${cw}px;height:${ch}px;background:#fff;border:2px solid #e7e4dc;border-top:6px solid ${spec.color};padding:20px 22px"><div style="font-size:${it[0].length>2?24:36}px;font-weight:800;color:${spec.color}">${it[0]}</div><div style="font-size:30px;font-weight:800;margin-top:8px;line-height:1.25">${it[1]}</div><div style="font-size:23px;color:#5d6169;margin-top:10px;line-height:1.45">${it[2]}</div></div>`;}).join("");
+    if(spec.warn) body += `<div style="position:absolute;left:60px;top:${top+ch+60}px;width:1080px;padding:20px 28px;background:#fdecea;border-left:8px solid #c0392b;font-size:32px;font-weight:800;color:#8e2418">⚠ ${spec.warn}</div>`;
+  }
+  if(spec.type==="rows"){
+    body = spec.items.map((it,i)=>`<div style="position:absolute;left:60px;top:${165+i*150}px;width:1080px;height:128px;background:#fff;border:2px solid #e7e4dc;display:flex;align-items:center"><div style="width:380px;padding:0 28px;font-size:32px;font-weight:800;color:${spec.color};line-height:1.3">${it[0]}</div><div style="font-size:40px;color:#b0aca0">→</div><div style="padding:0 28px;font-size:28px;line-height:1.4;flex:1">${it[1]}</div></div>`).join("");
+  }
+  return `<html><head><style>${css}body{width:${W}px;height:${H}px;background:#f9fafb;position:relative;overflow:hidden}</style></head><body>${head(spec,CAT[p.cat].c)}${body}${foot(spec)}</body></html>`;
+}
+(async()=>{
+  const browser = await chromium.launch(require("fs").existsSync("/opt/pw-browsers/chromium") ? {executablePath:"/opt/pw-browsers/chromium"} : {}); const only = process.argv[2];
+  const tmp = path.join(SP,"lifegongsik-render"); fs.mkdirSync(tmp,{recursive:true});
+  for(const p of posts()){
+    if(only && p.slug!==only) continue;
+    const out = `${ROOT}/public/images/posts/${p.slug}`; fs.mkdirSync(out,{recursive:true});
+    const spec = figs[p.slug]; if(!spec) throw new Error("no fig "+p.slug);
+    for(const [name,html,w,h] of [["cover",coverHTML(p),1200,630],["fig-1",figHTML(p,spec),1200,675]]){
+      const f=path.join(tmp,`${p.slug}-${name}.html`); fs.writeFileSync(f,html);
+      const page = await browser.newPage({viewport:{width:w,height:h}});
+      await page.goto("file://"+f); await page.evaluate(()=>document.fonts.ready); await page.waitForTimeout(300);
+      await page.screenshot({path:`${out}/${name}.png`}); await page.close();
+    }
+    console.log("done",p.slug);
+  }
+  await browser.close();
+})();
