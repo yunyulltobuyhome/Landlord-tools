@@ -234,12 +234,74 @@ function Vat() {
   );
 }
 
+/** 연차: 근로기준법 제60조 (입사일 기준, 5인 이상 사업장) */
+function AnnualLeave() {
+  const [start, setStart] = useState("2022-03-02");
+  const [base, setBase] = useState("2026-12-08");
+  const r = useMemo(() => {
+    const s = parseDate(start), b = parseDate(base);
+    if (!s || !b || b < s) return null;
+    let years = b.getUTCFullYear() - s.getUTCFullYear();
+    const anniv = new Date(s); anniv.setUTCFullYear(s.getUTCFullYear() + years);
+    if (anniv > b) years -= 1;
+    let months = (b.getUTCFullYear() - s.getUTCFullYear()) * 12 + (b.getUTCMonth() - s.getUTCMonth());
+    if (b.getUTCDate() < s.getUTCDate()) months -= 1;
+    const leave = years < 1 ? Math.min(11, Math.max(0, months)) : Math.min(25, 15 + Math.floor((years - 1) / 2));
+    return { years, months, leave };
+  }, [start, base]);
+  return (
+    <Box title="연차 계산기 (입사일 기준)" note="근로기준법 제60조 기준입니다. 1년 미만은 1개월 개근마다 1일(최대 11일), 1년 이상 근무하고 80% 이상 출근하면 15일, 3년차부터 2년마다 1일씩 늘어 최대 25일입니다. 상시 근로자 5명 미만 사업장은 연차 규정이 적용되지 않으며, 회계연도 기준으로 운영하는 회사는 결과가 다를 수 있습니다.">
+      <div className="grid sm:grid-cols-2 gap-3">
+        <Field label="입사일" type="date" value={start} onChange={setStart} />
+        <Field label="기준일" type="date" value={base} onChange={setBase} hint="연차를 확인할 날짜" />
+      </div>
+      {r ? (
+        <Result rows={[
+          ["근속기간", r.years >= 1 ? `${r.years}년` : `${r.months}개월`],
+          [r.years >= 1 ? "이번 연도 발생 연차" : "지금까지 발생한 월차형 연차(개근 가정)", `${r.leave}일`, true],
+        ]} />
+      ) : <p className="text-sm" style={{ color: "#c0392b" }}>기준일이 입사일보다 뒤여야 합니다.</p>}
+    </Box>
+  );
+}
+
+/** 날짜 계산: 두 날짜 사이 일수, D-day */
+function Days() {
+  const [from, setFrom] = useState("2026-12-08");
+  const [to, setTo] = useState("2027-01-01");
+  const [inclusive, setInclusive] = useState(false);
+  const r = useMemo(() => {
+    const a = parseDate(from), b = parseDate(to);
+    if (!a || !b) return null;
+    const diff = Math.round((b.getTime() - a.getTime()) / dayMs);
+    return { diff, shown: diff + (inclusive ? (diff >= 0 ? 1 : -1) : 0), weeks: Math.floor(Math.abs(diff) / 7), rest: Math.abs(diff) % 7 };
+  }, [from, to, inclusive]);
+  return (
+    <Box title="날짜 계산기 (며칠 남았나 · D-day)" note="달력 기준으로 두 날짜 사이의 일수를 셉니다. '시작일 포함'을 켜면 첫날을 1일로 셉니다(근무일수·복용일수 등). 영업일(주말·공휴일 제외)은 계산하지 않습니다.">
+      <div className="grid sm:grid-cols-2 gap-3">
+        <Field label="시작일 (오늘)" type="date" value={from} onChange={setFrom} />
+        <Field label="목표일" type="date" value={to} onChange={setTo} />
+      </div>
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={inclusive} onChange={(e) => setInclusive(e.target.checked)} /> 시작일 포함해서 세기</label>
+      {r && (
+        <Result rows={[
+          ["D-day", r.diff > 0 ? `D-${r.diff}` : r.diff === 0 ? "D-day" : `D+${-r.diff}`, true],
+          [inclusive ? "기간 (시작일 포함)" : "두 날짜 사이", `${Math.abs(r.shown).toLocaleString("ko-KR")}일`],
+          ["주 단위로", `${r.weeks}주 ${r.rest}일`],
+        ]} />
+      )}
+    </Box>
+  );
+}
+
 const MAP: Record<string, () => JSX.Element> = {
   severance: Severance,
   "weekly-holiday": WeeklyHoliday,
   "withholding-33": Withholding33,
   interest: Interest,
   vat: Vat,
+  "annual-leave": AnnualLeave,
+  days: Days,
 };
 
 export default function Calculator({ name }: { name: string }) {
