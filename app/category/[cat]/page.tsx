@@ -50,16 +50,16 @@ export default function CategoryPage({ params }: { params: { cat: string } }) {
     },
   ];
   return (
-    <div className="wrap pt-14">
+    <div className="wrap pt-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <h1 className="text-3xl font-bold" style={{ color: c.color }}>{c.name} 글 모음</h1>
-      <p className="mt-3 max-w-2xl" style={{ color: "var(--sub)" }}>{c.long}</p>
-      <ul className="mt-8 max-w-2xl space-y-2 text-[15px]" aria-label={`${c.name} 글 목록`}>
-        {posts.map((p) => (
-          <li key={p.slug}><Link href={`/posts/${p.slug}/`} className="hover:underline">{p.title}</Link></li>
+      <nav aria-label="카테고리" className="flex flex-wrap gap-2">
+        {(Object.keys(CATEGORIES) as CategoryKey[]).map((k) => (
+          <Link key={k} href={`/category/${k}/`} className="chip no-underline" aria-current={k === params.cat ? "page" : undefined}>{CATEGORIES[k].name}</Link>
         ))}
-      </ul>
-      <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+      </nav>
+      <h1 className="text-[28px] md:text-[34px] font-extrabold mt-8">{c.name} 글 모음</h1>
+      <p className="mt-3 max-w-2xl text-[16px]" style={{ color: "var(--sub)" }}>{c.long}</p>
+      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
         {posts.map((p) => <PostCard key={p.slug} post={p} />)}
       </div>
     </div>

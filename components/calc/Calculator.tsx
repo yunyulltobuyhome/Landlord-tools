@@ -10,7 +10,7 @@ const num = (s: string) => {
 
 function Box({ title, children, note }: { title: string; children: React.ReactNode; note?: string }) {
   return (
-    <div className="not-prose my-8 p-5" style={{ background: "#fff", border: "1px solid var(--line)", borderTop: "4px solid var(--money)", borderRadius: 6 }}>
+    <div className="not-prose my-8 p-5" style={{ background: "var(--surface)", borderRadius: 16 }}>
       <p className="font-bold text-[16px]">{title}</p>
       <div className="mt-4 grid gap-3">{children}</div>
       {note && <p className="mt-4 text-[13px] leading-relaxed" style={{ color: "var(--sub)" }}>{note}</p>}
@@ -29,7 +29,7 @@ function Field({ label, value, onChange, type = "text", suffix, hint }: { label:
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className="w-full px-3 py-2 text-[16px]"
-          style={{ border: "1px solid var(--line)", borderRadius: 6, background: "#fbfaf7" }}
+          style={{ border: "1px solid var(--line)", borderRadius: 10, background: "#fff" }}
         />
         {suffix && <span className="shrink-0 text-sm" style={{ color: "var(--sub)" }}>{suffix}</span>}
       </span>
@@ -40,11 +40,11 @@ function Field({ label, value, onChange, type = "text", suffix, hint }: { label:
 
 function Result({ rows }: { rows: [string, string, boolean?][] }) {
   return (
-    <div className="mt-2 p-4 grid gap-1" style={{ background: "#eef5f1", borderRadius: 6 }} aria-live="polite">
+    <div className="mt-2 p-4 grid gap-1" style={{ background: "#fff", borderRadius: 12, border: "1px solid var(--line)" }} aria-live="polite">
       {rows.map(([k, v, strong]) => (
         <p key={k} className="flex justify-between gap-4 text-[15px]">
           <span style={{ color: "var(--sub)" }}>{k}</span>
-          <span className={strong ? "font-bold text-[18px]" : "font-medium"} style={strong ? { color: "var(--money)" } : undefined}>{v}</span>
+          <span className={strong ? "font-bold text-[18px]" : "font-medium"} style={strong ? { color: "var(--accent)" } : undefined}>{v}</span>
         </p>
       ))}
     </div>
@@ -148,7 +148,7 @@ function Withholding33() {
       <div className="flex gap-2 text-[14px]">
         {(["gross", "net"] as const).map((m) => (
           <button key={m} type="button" onClick={() => setMode(m)} className="px-3 py-1.5 font-medium"
-            style={{ borderRadius: 6, border: "1px solid var(--line)", background: mode === m ? "var(--money)" : "#fff", color: mode === m ? "#fff" : "var(--ink)" }}>
+            style={{ borderRadius: 999, border: "1px solid var(--line)", background: mode === m ? "var(--ink)" : "#fff", color: mode === m ? "#fff" : "var(--ink)" }}>
             {m === "gross" ? "지급액 → 실수령액" : "실수령액 → 지급액"}
           </button>
         ))}
@@ -183,7 +183,7 @@ function Interest() {
       <div className="flex gap-2 text-[14px]">
         {(["savings", "deposit"] as const).map((k) => (
           <button key={k} type="button" onClick={() => setKind(k)} className="px-3 py-1.5 font-medium"
-            style={{ borderRadius: 6, border: "1px solid var(--line)", background: kind === k ? "var(--money)" : "#fff", color: kind === k ? "#fff" : "var(--ink)" }}>
+            style={{ borderRadius: 999, border: "1px solid var(--line)", background: kind === k ? "var(--ink)" : "#fff", color: kind === k ? "#fff" : "var(--ink)" }}>
             {k === "savings" ? "적금(매달 납입)" : "예금(목돈 예치)"}
           </button>
         ))}

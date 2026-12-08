@@ -20,7 +20,7 @@ const fmt = (t: number) => {
 };
 
 const input = "w-full px-3 py-2 text-[15px]";
-const inputStyle = { border: "1px solid var(--line)", borderRadius: 6, background: "#fff" } as const;
+const inputStyle = { border: "1px solid var(--line)", borderRadius: 10, background: "#fff" } as const;
 
 export default function Engagement({ slug }: { slug: string }) {
   const [enabled, setEnabled] = useState(false);
@@ -113,7 +113,7 @@ export default function Engagement({ slug }: { slug: string }) {
       <h2 className="text-lg font-bold mt-10">댓글 {comments.length}</h2>
       <ul className="mt-4 space-y-3">
         {comments.map((c) => (
-          <li key={c.id} className="p-4" style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 6 }}>
+          <li key={c.id} className="p-4" style={{ background: "var(--surface)", borderRadius: 12 }}>
             <p className="flex justify-between gap-3 text-sm">
               <span className="font-bold">{c.nickname}{c.secret && <span className="ml-2 font-normal" style={{ color: "var(--sub)" }}>🔒 비밀 댓글</span>}</span>
               <span style={{ color: "var(--sub)" }}>{fmt(c.created_at)}</span>
@@ -129,7 +129,7 @@ export default function Engagement({ slug }: { slug: string }) {
         ))}
       </ul>
 
-      <form onSubmit={submit} className="mt-6 grid gap-3 p-4" style={{ background: "#f6f4ee", borderRadius: 6 }}>
+      <form onSubmit={submit} className="mt-6 grid gap-3 p-4" style={{ background: "var(--surface)", borderRadius: 16 }}>
         <div className="grid sm:grid-cols-2 gap-3">
           <input className={input} style={inputStyle} placeholder="닉네임" maxLength={20} value={form.nickname} onChange={(e) => setForm({ ...form, nickname: e.target.value })} required />
           <input className={input} style={inputStyle} type="password" placeholder="비밀번호 (수정·삭제용, 4자 이상)" maxLength={50} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
@@ -140,7 +140,7 @@ export default function Engagement({ slug }: { slug: string }) {
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={form.secret} onChange={(e) => setForm({ ...form, secret: e.target.checked })} /> 비밀 댓글 (작성자와 운영자만 보기)
           </label>
-          <button type="submit" disabled={busy} className="px-5 py-2 font-bold text-white text-[15px]" style={{ background: "var(--ink)", borderRadius: 6, opacity: busy ? 0.6 : 1 }}>
+          <button type="submit" disabled={busy} className="px-5 py-2 font-bold text-white text-[15px]" style={{ background: "var(--accent)", borderRadius: 10, opacity: busy ? 0.6 : 1 }}>
             등록
           </button>
         </div>
