@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PostCard from "@/components/PostCard";
 import Calculator from "@/components/calc/Calculator";
+import Engagement from "@/components/Engagement";
 import { formatDate, getAllPosts, getPost, getRelated } from "@/lib/posts";
 import { CATEGORIES, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -136,6 +137,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
             계약과 권리관계는 개별 사정에 따라 결과가 달라집니다. 이 글은 법률 자문이 아니므로 큰 금액이 걸린 계약은 공인중개사, 법무사, 변호사 또는 대한법률구조공단 같은 공식 창구에서 확인하세요.
           </p>
         )}
+        <Engagement slug={p.slug} />
       </article>
 
       <section className="wrap mt-20">
