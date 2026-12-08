@@ -205,11 +205,41 @@ function Interest() {
   );
 }
 
+/** 부가가치세 10%: 공급가액 ↔ 합계금액 */
+function Vat() {
+  const [mode, setMode] = useState<"supply" | "total">("supply");
+  const [amount, setAmount] = useState("1,000,000");
+  const r = useMemo(() => {
+    const a = num(amount);
+    if (mode === "supply") { const v = Math.floor(a * 0.1); return { supply: a, vat: v, total: a + v }; }
+    const s = Math.round(a / 1.1); return { supply: s, vat: a - s, total: a };
+  }, [mode, amount]);
+  return (
+    <Box title="부가세 계산기 (10%)" note="일반과세 기준으로 부가가치세율 10%를 적용했습니다. 공급가액에서 계산할 때는 원 단위 미만을 버리고, 합계금액에서 거꾸로 계산할 때는 반올림해 1원 차이가 날 수 있습니다. 간이과세자는 업종별 부가가치율이 따로 적용됩니다.">
+      <div className="flex gap-2 text-[14px]">
+        {(["supply", "total"] as const).map((m) => (
+          <button key={m} type="button" onClick={() => setMode(m)} className="px-3 py-1.5 font-medium"
+            style={{ borderRadius: 999, border: "1px solid var(--line)", background: mode === m ? "var(--ink)" : "#fff", color: mode === m ? "#fff" : "var(--ink)" }}>
+            {m === "supply" ? "공급가액 → 합계" : "합계 → 공급가액"}
+          </button>
+        ))}
+      </div>
+      <Field label={mode === "supply" ? "공급가액" : "부가세 포함 합계금액"} value={amount} onChange={setAmount} suffix="원" />
+      <Result rows={[
+        ["공급가액", won(r.supply), mode === "total"],
+        ["부가세(10%)", won(r.vat)],
+        ["합계금액", won(r.total), mode === "supply"],
+      ]} />
+    </Box>
+  );
+}
+
 const MAP: Record<string, () => JSX.Element> = {
   severance: Severance,
   "weekly-holiday": WeeklyHoliday,
   "withholding-33": Withholding33,
   interest: Interest,
+  vat: Vat,
 };
 
 export default function Calculator({ name }: { name: string }) {
