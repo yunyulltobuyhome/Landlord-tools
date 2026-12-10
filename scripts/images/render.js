@@ -65,7 +65,7 @@ function figHTML(p, spec){
     if(spec.warn) body += `<div style="position:absolute;left:60px;top:${top+ch+60}px;width:1080px;padding:20px 28px;background:#fdecea;border-left:8px solid #c0392b;font-size:32px;font-weight:800;color:#8e2418">⚠ ${spec.warn}</div>`;
   }
   if(spec.type==="rows"){
-    body = spec.items.map((it,i)=>`<div style="position:absolute;left:60px;top:${165+i*150}px;width:1080px;height:128px;background:#fff;border:2px solid #e7e4dc;display:flex;align-items:center"><div style="width:380px;padding:0 28px;font-size:32px;font-weight:800;color:${spec.color};line-height:1.3">${it[0]}</div><div style="font-size:40px;color:#b0aca0">→</div><div style="padding:0 28px;font-size:28px;line-height:1.4;flex:1">${it[1]}</div></div>`).join("");
+    const rs=spec.items.length>3?112:150, rh=spec.items.length>3?96:128; body = spec.items.map((it,i)=>`<div style="position:absolute;left:60px;top:${165+i*rs}px;width:1080px;height:${rh}px;background:#fff;border:2px solid #e7e4dc;display:flex;align-items:center"><div style="width:380px;padding:0 28px;font-size:32px;font-weight:800;color:${spec.color};line-height:1.3">${it[0]}</div><div style="font-size:40px;color:#b0aca0">→</div><div style="padding:0 28px;font-size:28px;line-height:1.4;flex:1">${it[1]}</div></div>`).join("");
   }
   return `<html><head><style>${css}body{width:${W}px;height:${H}px;background:#f9fafb;position:relative;overflow:hidden}</style></head><body>${head(spec,CAT[p.cat].c)}${body}${foot(spec)}</body></html>`;
 }
