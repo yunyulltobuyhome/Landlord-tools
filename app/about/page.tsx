@@ -18,6 +18,7 @@ export default function About() {
       <h2>다루는 주제</h2>
       <ul>
         <li><Link href="/category/money/">재테크</Link>: 통장 관리, 비상금, 이자 계산, 복리, 연말정산, 연금저축과 신용점수</li>
+        <li><Link href="/category/policy/">정책·제도</Link>: 국민연금·건강보험료 변경, 대출 제도, 세법 개정, 지원금처럼 달라지는 제도</li>
         <li><Link href="/category/it/">IT·테크</Link>: 컴퓨터·스마트폰 문제 해결, 와이파이, 계정 보안, 피싱 대응, 엑셀, 백업</li>
         <li><Link href="/category/life/">생활 꿀팁</Link>: 청소, 이사, 전월세 계약 전 확인, 겨울철 난방·결로·동파·안전</li>
       </ul>

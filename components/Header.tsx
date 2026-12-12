@@ -9,10 +9,11 @@ export default function Header() {
           <span className="inline-flex items-center justify-center w-7 h-7 text-[15px] font-extrabold text-white" style={{ background: "var(--ink)", borderRadius: 8 }}>생</span>
           <span className="text-[18px] font-extrabold tracking-tight">{SITE_NAME}</span>
         </Link>
-        <nav aria-label="카테고리" className="flex gap-1 text-[15px] font-semibold overflow-x-auto">
+        <nav aria-label="카테고리" className="flex gap-0.5 sm:gap-1 text-[14px] sm:text-[15px] font-semibold overflow-x-auto">
           {Object.entries(CATEGORIES).map(([key, c]) => (
-            <Link key={key} href={`/category/${key}/`} className="px-3 py-2 rounded-lg no-underline whitespace-nowrap hover:bg-[#f2f4f6]" style={{ color: "var(--text)" }}>
-              {c.name}
+            <Link key={key} href={`/category/${key}/`} className="px-2 sm:px-3 py-2 rounded-lg no-underline whitespace-nowrap hover:bg-[#f2f4f6]" style={{ color: "var(--text)" }}>
+              <span className="sm:hidden">{c.short}</span>
+              <span className="hidden sm:inline">{c.name}</span>
             </Link>
           ))}
         </nav>

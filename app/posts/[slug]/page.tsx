@@ -128,7 +128,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           {formatDate(p.date)} 기준으로 작성했습니다. 틀린 내용을 발견하면 <Link href="/contact/" className="underline">문의 페이지</Link>로 알려주세요.
         </p>
 
-        {p.category === "money" && (
+        {(p.category === "money" || p.category === "policy") && (
           <p className="mt-10 p-4 text-sm leading-relaxed" style={{ background: "var(--surface)", borderRadius: 12, color: "var(--sub)" }}>
             이 글은 일반적인 정보 제공용이며 특정 금융상품의 가입이나 투자를 권유하지 않습니다. 세율·한도·금리 등은 해마다 바뀔 수 있으니 결정 전에 국세청, 금융감독원 등 공식 자료와 가입 기관의 최신 안내를 꼭 확인하세요.
           </p>

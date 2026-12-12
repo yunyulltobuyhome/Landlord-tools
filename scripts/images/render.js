@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, "..", "..");
 const SP = require("os").tmpdir();
 const icons = require("./icons.js");
 const figs = require("./figs.js");
-const CAT = { money:{n:"재테크",c:"#0f8a5f",l:"#dff3ea",bg:"#e9f7f0"}, it:{n:"IT·테크",c:"#3182f6",l:"#e1edfe",bg:"#ebf3ff"}, life:{n:"생활 꿀팁",c:"#d9730d",l:"#fdebd6",bg:"#fff3e6"} };
+const CAT = { money:{n:"재테크",c:"#0f8a5f",l:"#dff3ea",bg:"#e9f7f0"}, policy:{n:"정책·제도",c:"#6b4fd8",l:"#ece8fc",bg:"#f3f0ff"}, it:{n:"IT·테크",c:"#3182f6",l:"#e1edfe",bg:"#ebf3ff"}, life:{n:"생활 꿀팁",c:"#d9730d",l:"#fdebd6",bg:"#fff3e6"} };
 const css = `@import url("file://${ROOT}/node_modules/pretendard/dist/web/variable/pretendardvariable.css");
 *{box-sizing:border-box;margin:0}body{font-family:"Pretendard Variable";word-break:keep-all;color:#191f28;letter-spacing:-0.02em}`;
 const fmt = n => n.toLocaleString("ko-KR");
