@@ -2,6 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
 import type { CategoryKey } from "./site";
+import crypto from "crypto";
+/** 표지 파일 내용이 바뀌면 주소도 바뀌도록 짧은 해시를 붙입니다(브라우저 캐시 대응). */
+function coverVersion(slug: string): string {
+  try {
+    const buf = fs.readFileSync(path.join(process.cwd(), "public", "images", "posts", slug, "cover.png"));
+    return crypto.createHash("md5").update(buf).digest("hex").slice(0, 8);
+  } catch {
+    return "1";
+  }
+}
+
 
 export type Post = {
   slug: string;
@@ -77,7 +88,7 @@ export function getAllPosts(): Post[] {
       sources: (meta.sources || "").split(";;").map((s) => s.trim()).filter(Boolean).map((s) => { const [name, url] = s.split("|"); return { name: name.trim(), url: url.trim() }; }),
       category: meta.category as CategoryKey,
       date: meta.date,
-      cover: `/images/posts/${slug}/cover.png`,
+      cover: `/images/posts/${slug}/cover.png?v=${coverVersion(slug)}`,
       coverAlt: meta.coverAlt || meta.title,
       tags: (meta.tags || "").split(",").map((s) => s.trim()).filter(Boolean),
       html,

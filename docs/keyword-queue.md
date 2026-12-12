@@ -26,7 +26,7 @@
 - 도구는 저장소의 `scripts/images/`에 있습니다(임시 폴더에 새로 만들지 마세요).
 - 새 글마다 `scripts/images/figs.js`에 도표 정의, `scripts/images/icons.js`에 아이콘(240x240 SVG, 상표와 닮지 않게)을 추가합니다.
 - 실행: `node scripts/images/render.js <slug>` → `public/images/posts/<slug>/cover.png`, `fig-1.png`
-- 표지는 제목 글자 없이 카테고리 배지 + 아이콘만 들어가는 현재 디자인을 유지합니다.
+- 표지는 왼쪽 색 막대 + 카테고리 + 제목 글자(왼쪽) + 아이콘 카드(오른쪽) 디자인입니다(2026-12-12 사용자 요청으로 복원). 제목이 30자를 넘으면 첫 ?, :, , 앞부분만 들어가니, 그 앞부분이 어색하면 frontmatter에 coverTitle(20~30자)을 넣습니다.
 
 ## 글쓰기 규칙 (매번 지킬 것)
 

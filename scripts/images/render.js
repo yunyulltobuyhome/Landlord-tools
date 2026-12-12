@@ -1,6 +1,7 @@
 // 사용법: node scripts/images/render.js [slug]   (slug를 빼면 전체 글을 다시 그림)
 // 표지(cover.png, 1200x630)와 도표(fig-1.png, 1200x675)를 public/images/posts/<slug>/ 에 만듭니다.
 // 새 글을 쓰면 figs.js에 도표 정의를, icons.js에 아이콘을 추가하세요.
+// 표지 제목: 제목이 30자를 넘으면 첫 ?, :, , 앞부분만 씁니다. frontmatter에 coverTitle을 넣으면 그 문구를 씁니다.
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..", "..");
@@ -16,18 +17,24 @@ function posts() {
   return fs.readdirSync(`${ROOT}/content/posts`).filter(f=>f.endsWith(".md")).map(f=>{
     const raw = fs.readFileSync(`${ROOT}/content/posts/${f}`,"utf8");
     const m = (k)=> (raw.match(new RegExp(`^${k}: (.*)$`,"m"))||[])[1];
-    return { slug:f.replace(".md",""), title:m("title"), cat:m("category") };
+    return { slug:f.replace(".md",""), title:m("coverTitle")||m("title"), cat:m("category") };
   });
 }
 function coverHTML(p){
+  // 왼쪽 색 막대 + 카테고리 + 제목(왼쪽) + 아이콘 카드(오른쪽)
   const c = CAT[p.cat]; const ic = icons(c.c,c.l)[p.slug] || "";
+  let t = p.title || "";
+  if (t.length > 30) { const m = t.match(/^(.{10,}?[?:,])\s/); if (m) t = m[1].replace(/[:,]$/, ""); }
+  const fs = t.length <= 20 ? 58 : t.length <= 30 ? 52 : 46;
   return `<html><head><style>${css}
   body{width:1200px;height:630px;background:${c.bg};position:relative;overflow:hidden}
-  .cat{position:absolute;left:56px;top:52px;font-size:26px;font-weight:700;color:${c.c};background:#fff;padding:8px 20px;border-radius:999px}
-  .site{position:absolute;left:58px;bottom:48px;font-size:24px;font-weight:800;color:${c.c};opacity:.55}
-  .ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:330px;height:330px;background:#fff;border-radius:72px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px -20px ${c.c}55}
-  </style></head><body><div class="cat">${c.n}</div><div class="site">생활공식</div>
-  <div class="ic"><svg viewBox="0 0 240 240" width="250" height="250">${ic}</svg></div></body></html>`;
+  .bar{position:absolute;left:0;top:0;width:14px;height:630px;background:${c.c}}
+  .cat{position:absolute;left:72px;top:68px;font-size:28px;font-weight:800;color:${c.c}}
+  .title{position:absolute;left:72px;top:140px;width:680px;font-size:${fs}px;font-weight:800;line-height:1.38;letter-spacing:-0.03em;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .site{position:absolute;left:72px;bottom:56px;font-size:26px;font-weight:800;color:#4e5968}
+  .ic{position:absolute;right:72px;top:50%;transform:translateY(-50%);width:326px;height:326px;background:#fff;border-radius:28px;border:2px solid ${c.l};display:flex;align-items:center;justify-content:center}
+  </style></head><body><div class="bar"></div><div class="cat">${c.n}</div><div class="title">${t}</div><div class="site">생활공식</div>
+  <div class="ic"><svg viewBox="0 0 240 240" width="240" height="240">${ic}</svg></div></body></html>`;
 }
 function head(spec, color){ return `<div style="position:absolute;left:60px;top:44px;font-size:38px;font-weight:800;letter-spacing:-0.02em">${spec.title}</div><div style="position:absolute;left:60px;top:104px;width:60px;height:5px;background:${color}"></div>`; }
 function foot(spec){ return `<div style="position:absolute;left:60px;bottom:28px;font-size:20px;color:#7a7f89">${spec.note?spec.note+" · ":""}생활공식</div>`; }
