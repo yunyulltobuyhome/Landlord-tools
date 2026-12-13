@@ -105,4 +105,6 @@ module.exports = {
   groups:[{l:"DB형",v:[3914,3000]},{l:"DC형 2%",v:[3748,3285]},{l:"DC형 4%",v:[4090,3602]},{l:"DC형 6%",v:[4469,3954]}], note:"DC형 수익률은 가정(수수료 차감 후), 실제로는 손실 가능. 상여금 없음 가정" },
 "pdf-convert-jpg-hwp-free": { type:"rows", title:"PDF 변환, 이미 있는 기능으로", color:"#3182f6",
   items:[["JPG → PDF (윈도우)","사진 선택 → 인쇄 → Microsoft Print to PDF"],["한글·워드 → PDF","파일 메뉴 → PDF로 저장"],["JPG ↔ PDF (맥)","미리보기 → PDF로 내보내기 / 내보내기 JPEG"],["PDF → JPG (윈도우)","Win + Shift + S 캡처, 많으면 도구 사용"]] },
+"online-move-in-report-fixed-date": { type:"steps", title:"온라인 전입신고, 접수부터 완료까지", cols:5, color:"#b8661f",
+  items:[["1","정부24 로그인","본인 인증"],["2","주소·이사일 입력","세대원 선택"],["3","접수","접수번호 확인"],["4","담당자 확인","세대주 확인 필요 시 대기"],["5","처리 완료","등본 전입일 확인"]], warn:"세입자는 확정일자도 같은 날 받으세요" },
 };
