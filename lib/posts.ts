@@ -22,6 +22,8 @@ export type Post = {
   sources: { name: string; url: string }[];
   category: CategoryKey;
   date: string;
+  /** 마지막으로 내용을 고친 날(없으면 date) */
+  updated: string;
   cover: string;
   coverAlt: string;
   tags: string[];
@@ -88,6 +90,7 @@ export function getAllPosts(): Post[] {
       sources: (meta.sources || "").split(";;").map((s) => s.trim()).filter(Boolean).map((s) => { const [name, url] = s.split("|"); return { name: name.trim(), url: url.trim() }; }),
       category: meta.category as CategoryKey,
       date: meta.date,
+      updated: meta.updated && meta.updated > meta.date ? meta.updated : meta.date,
       cover: `/images/posts/${slug}/cover.png?v=${coverVersion(slug)}`,
       coverAlt: meta.coverAlt || meta.title,
       tags: (meta.tags || "").split(",").map((s) => s.trim()).filter(Boolean),

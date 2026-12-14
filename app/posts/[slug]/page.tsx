@@ -26,7 +26,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       description: p.description,
       url: `/posts/${p.slug}/`,
       publishedTime: p.date,
-      modifiedTime: p.date,
+      modifiedTime: p.updated,
       section: CATEGORIES[p.category].name,
       tags: p.tags,
       images: [{ url: p.cover, width: 1200, height: 630, alt: p.coverAlt }],
@@ -48,7 +48,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       description: p.description,
       image: `${SITE_URL}${p.cover}`,
       datePublished: p.date,
-      dateModified: p.date,
+      dateModified: p.updated,
       inLanguage: "ko-KR",
       keywords: p.tags.join(", "),
       articleSection: c.name,
@@ -76,7 +76,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           <Link href={`/category/${p.category}/`} className="no-underline hover:underline" style={{ color: c.color }}>{c.name}</Link>
         </nav>
         <h1 className="text-[26px] md:text-[34px] font-extrabold leading-[1.35] mt-2">{p.title}</h1>
-        <p className="mt-4 text-[14px]" style={{ color: "var(--faint)" }}>{formatDate(p.date)} · 읽는 데 약 {p.minutes}분</p>
+        <p className="mt-4 text-[14px]" style={{ color: "var(--faint)" }}>{formatDate(p.date)}{p.updated !== p.date ? ` · ${formatDate(p.updated)} 수정` : ""} · 읽는 데 약 {p.minutes}분</p>
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.cover} alt={p.coverAlt} width={1200} height={630} fetchPriority="high" className="w-full h-auto mt-8" style={{ borderRadius: "var(--radius)", background: "var(--soft)" }} />
@@ -125,7 +125,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
         )}
 
         <p className="mt-6 text-[14px]" style={{ color: "var(--faint)" }}>
-          {formatDate(p.date)} 기준으로 작성했습니다. 틀린 내용을 발견하면 <Link href="/contact/" className="underline">문의 페이지</Link>로 알려주세요.
+          {formatDate(p.updated)} 기준으로 작성했습니다. 틀린 내용을 발견하면 <Link href="/contact/" className="underline">문의 페이지</Link>로 알려주세요.
         </p>
 
         {(p.category === "money" || p.category === "policy") && (

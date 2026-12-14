@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/category/${k}/`,
       lastModified: posts.filter((p) => p.category === k)[0]?.date,
     })),
-    ...posts.map((p) => ({ url: `${SITE_URL}/posts/${p.slug}/`, lastModified: p.date })),
+    ...posts.map((p) => ({ url: `${SITE_URL}/posts/${p.slug}/`, lastModified: p.updated })),
     { url: `${SITE_URL}/about/` },
     { url: `${SITE_URL}/contact/` },
     { url: `${SITE_URL}/privacy/` },
