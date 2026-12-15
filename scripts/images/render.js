@@ -1,6 +1,8 @@
 // 사용법: node scripts/images/render.js [slug]   (slug를 빼면 전체 글을 다시 그림)
 // 표지(cover.png, 1200x630)와 도표(fig-1.png, 1200x675)를 public/images/posts/<slug>/ 에 만듭니다.
 // 새 글을 쓰면 figs.js에 도표 정의를, icons.js에 아이콘을 추가하세요.
+// 도표를 여러 장 넣으려면 figs.js 값에 배열을 주면 fig-1.png, fig-2.png ... 로 저장됩니다.
+// 도표 종류: stack, bars, line, hbars, steps, rows, compare(두 가지 비교), checklist(체크리스트), stats(큰 숫자 카드)
 // 표지 제목: 제목이 30자를 넘으면 첫 ?, :, , 앞부분만 씁니다. frontmatter에 coverTitle을 넣으면 그 문구를 씁니다.
 const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
@@ -71,6 +73,21 @@ function figHTML(p, spec){
     body = spec.items.map((it,i)=>{ const r=Math.floor(i/cols), c=i%cols; return `<div style="position:absolute;left:${60+c*(cw+gap)}px;top:${top+r*(ch+gap)}px;width:${cw}px;height:${ch}px;background:#fff;border:2px solid #e7e4dc;border-top:6px solid ${spec.color};padding:20px 22px"><div style="font-size:${it[0].length>2?24:36}px;font-weight:800;color:${spec.color}">${it[0]}</div><div style="font-size:30px;font-weight:800;margin-top:8px;line-height:1.25">${it[1]}</div><div style="font-size:23px;color:#5d6169;margin-top:10px;line-height:1.45">${it[2]}</div></div>`;}).join("");
     if(spec.warn) body += `<div style="position:absolute;left:60px;top:${top+ch+60}px;width:1080px;padding:20px 28px;background:#fdecea;border-left:8px solid #c0392b;font-size:32px;font-weight:800;color:#8e2418">⚠ ${spec.warn}</div>`;
   }
+  if(spec.type==="compare"){
+    // 두 가지 비교: left/right = {t:제목, sub:부제, items:[...], good:true/false}
+    const card=(c,x)=>{ const col=c.good===false?"#c0392b":(c.good?"#1f7a5c":spec.color); return `<div style="position:absolute;left:${x}px;top:160px;width:520px;height:440px;background:#fff;border:2px solid #e7e4dc;border-top:8px solid ${col};padding:30px 34px"><div style="font-size:36px;font-weight:900;color:${col}">${c.t}</div>${c.sub?`<div style="font-size:24px;color:#5d6169;margin-top:6px">${c.sub}</div>`:""}<div style="margin-top:22px">${c.items.map(i=>`<div style="font-size:27px;line-height:1.45;margin-top:14px;padding-left:34px;position:relative"><span style="position:absolute;left:0;top:0;font-weight:900;color:${col}">${c.good===false?"✕":"✓"}</span>${i}</div>`).join("")}</div></div>`; };
+    body = card(spec.left,60)+card(spec.right,620)+`<div style="position:absolute;left:560px;top:345px;width:80px;height:80px;border-radius:40px;background:#191f28;color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center">VS</div>`;
+  }
+  if(spec.type==="checklist"){
+    // 체크리스트: items=[[제목, 설명], ...] 최대 6개, 2열
+    const n=spec.items.length, cols=n>3?2:1, rowsN=Math.ceil(n/cols), cw=cols===2?530:1080, rh=Math.min(130,(440-(rowsN-1)*16)/rowsN);
+    body = spec.items.map((it,i)=>{ const r=i%rowsN, c=Math.floor(i/rowsN); return `<div style="position:absolute;left:${60+c*(cw+20)}px;top:${165+r*(rh+16)}px;width:${cw}px;height:${rh}px;background:#fff;border:2px solid #e7e4dc;display:flex;align-items:center;gap:20px;padding:0 26px"><span style="flex:none;width:46px;height:46px;border-radius:12px;background:${spec.color};color:#fff;font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center">✓</span><div><div style="font-size:29px;font-weight:800;line-height:1.25">${it[0]}</div>${it[1]?`<div style="font-size:22px;color:#5d6169;margin-top:4px;line-height:1.35">${it[1]}</div>`:""}</div></div>`; }).join("");
+  }
+  if(spec.type==="stats"){
+    // 큰 숫자 카드: items=[[숫자, 설명], ...] 2~4개
+    const n=spec.items.length, gap=24, cw=(1080-gap*(n-1))/n;
+    body = spec.items.map((it,i)=>`<div style="position:absolute;left:${60+i*(cw+gap)}px;top:190px;width:${cw}px;height:330px;background:#fff;border:2px solid #e7e4dc;border-radius:24px;padding:40px 30px;text-align:center"><div style="font-size:${n>3?54:64}px;font-weight:900;color:${spec.color};letter-spacing:-0.03em;line-height:1.1">${it[0]}</div><div style="font-size:27px;font-weight:700;margin-top:26px;line-height:1.4">${it[1]}</div>${it[2]?`<div style="font-size:22px;color:#5d6169;margin-top:10px;line-height:1.4">${it[2]}</div>`:""}</div>`).join("");
+  }
   if(spec.type==="rows"){
     const rs=spec.items.length>3?112:150, rh=spec.items.length>3?96:128; body = spec.items.map((it,i)=>`<div style="position:absolute;left:60px;top:${165+i*rs}px;width:1080px;height:${rh}px;background:#fff;border:2px solid #e7e4dc;display:flex;align-items:center"><div style="width:380px;padding:0 28px;font-size:32px;font-weight:800;color:${spec.color};line-height:1.3">${it[0]}</div><div style="font-size:40px;color:#b0aca0">→</div><div style="padding:0 28px;font-size:28px;line-height:1.4;flex:1">${it[1]}</div></div>`).join("");
   }
@@ -83,7 +100,9 @@ function figHTML(p, spec){
     if(only && p.slug!==only) continue;
     const out = `${ROOT}/public/images/posts/${p.slug}`; fs.mkdirSync(out,{recursive:true});
     const spec = figs[p.slug]; if(!spec) throw new Error("no fig "+p.slug);
-    for(const [name,html,w,h] of [["cover",coverHTML(p),1200,630],["fig-1",figHTML(p,spec),1200,675]]){
+    const specs = Array.isArray(spec) ? spec : [spec];  // 배열이면 fig-1, fig-2, fig-3 ...
+    const jobs = [["cover",coverHTML(p),1200,630], ...specs.map((sp,i)=>[`fig-${i+1}`,figHTML(p,sp),1200,675])];
+    for(const [name,html,w,h] of jobs){
       const f=path.join(tmp,`${p.slug}-${name}.html`); fs.writeFileSync(f,html);
       const page = await browser.newPage({viewport:{width:w,height:h}});
       await page.goto("file://"+f); await page.evaluate(()=>document.fonts.ready); await page.waitForTimeout(300);
