@@ -52,6 +52,22 @@ def pic_html(p, pic):
 <div style="font-size:60px;font-weight:900;line-height:1.25">{pic["title"]}</div><div style="width:80px;height:8px;background:{c};margin:30px 0 20px"></div>
 {rows}<div style="margin-top:46px;font-size:32px;font-weight:800;color:#4e5968">생활공식</div></body></html>'''
 
+def fn(p, base):
+    """이미지 파일 이름 앞에 대표 키워드를 붙입니다(네이버 이미지 검색용)."""
+    kw = p.get("kw")
+    return f"{kw.replace(' ', '')}-{base}" if kw else base
+
+def seo_box(p):
+    if not p.get("kw"): return ""
+    subs = ", ".join(p.get("kw2", []))
+    return f'''<div class="box" style="border:2px solid #ffd43b"><div class="lab" style="color:#8a5a00">검색 노출 체크 (발행 전)</div>
+<b>대표 키워드:</b> {p["kw"]} &nbsp;·&nbsp; <b>보조 키워드:</b> {subs}<br>
+1. 제목은 아래 그대로 (대표 키워드가 맨 앞에 있음)<br>
+2. 이미지는 같은 폴더의 파일을 그대로 올리기 (파일 이름에 키워드가 들어 있음), 사진 순서대로<br>
+3. 태그는 아래 순서 그대로 (대표 키워드가 첫 태그)<br>
+4. 발행 설정에서 <b>전체공개</b>, <b>검색 허용</b>이 켜져 있는지 확인<br>
+5. 발행 후 2~3시간 뒤 네이버에 제목을 검색해 블로그 탭에 뜨는지 확인 (안 뜨면 수정·재발행하지 말고 알려 주세요)</div>'''
+
 def ph(name, note):
     return f'<p style="margin:24px 0;padding:18px;border:2px dashed #f59f00;background:#fff9db;color:#8a5a00;font-weight:700;text-align:center">📷 여기에 이미지 넣기 → <u>{name}</u> {note}</p>'
 
@@ -61,10 +77,10 @@ for p in POSTS:
     for b in p["blocks"]:
         k = b[0]
         if k == "img":
-            if b[1]=="thumb": name="1-썸네일.png"
-            elif b[1]=="info": name="2-요약이미지.png"
+            if b[1]=="thumb": name=fn(p,"1-썸네일.png")
+            elif b[1]=="info": name=fn(p,"2-요약이미지.png")
             else:
-                pic=p["pics"][b[1]]; name=pic["file"]
+                pic=p["pics"][b[1]]; name=fn(p,pic["file"])
                 jobs.append((os.path.join(d,name),1080,None,pic_html(p,pic)))
             body.append(ph(name, "(대표 이미지로 지정)" if b[1]=="thumb" else ""))
         elif k == "p": body.append(f'<p style="font-size:16px;line-height:1.9;margin:14px 0">{b[1]}</p>')
@@ -78,23 +94,23 @@ for p in POSTS:
             t = '<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:15px">'
             t += "<tr>"+"".join(f'<th style="border:1px solid #d1d6db;background:#f2f4f6;padding:10px;text-align:center">{h}</th>' for h in head)+"</tr>"
             t += "".join("<tr>"+"".join(f'<td style="border:1px solid #d1d6db;padding:10px;text-align:center">{x}</td>' for x in r)+"</tr>" for r in rows)+"</table>"
-            fname = f"표{tcount}.png"
+            fname = fn(p, f"표{tcount}.png")
             body.append(t)
             jobs.append((os.path.join(d, fname), 1080, None, table_img_html(p, head, rows)))
         elif k == "link":
             t, u = p["link"]
             body.append(f'<p style="font-size:17px;font-weight:800;margin:20px 0;padding:20px;background:{p["bg"]};border-radius:12px">👉 {t}<br><a href="{u}" style="color:{c}">{u}</a></p>')
-    jobs.append((os.path.join(d, "1-썸네일.png"), 1080, 1080, thumb_html(p)))
-    jobs.append((os.path.join(d, "2-요약이미지.png"), 1080, None, info_html(p)))
+    jobs.append((os.path.join(d, fn(p,"1-썸네일.png")), 1080, 1080, thumb_html(p)))
+    jobs.append((os.path.join(d, fn(p,"2-요약이미지.png")), 1080, None, info_html(p)))
     page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{H.escape(p["title"])}</title>
 <style>body{{font-family:"Pretendard Variable",-apple-system,"Malgun Gothic",sans-serif;background:#f2f4f6;margin:0;padding:24px 16px;color:#191f28}}.wrap{{max-width:760px;margin:0 auto}}.guide{{background:#191f28;color:#fff;border-radius:14px;padding:20px 22px;font-size:14px;line-height:1.8}}.guide b{{color:#ffd43b}}.copy{{background:#fff;border:3px solid {c};border-radius:14px;padding:28px 26px;margin-top:18px}}.lab{{font-size:12px;font-weight:800;color:{c};margin-bottom:6px}}.box{{background:#fff;border-radius:14px;padding:16px 20px;margin-top:14px;font-size:15px}}</style></head><body><div class="wrap">
 <div class="guide"><b>사용법</b> (이 검은 상자는 복사하지 마세요)<br>
 1. 아래 <b>제목</b>을 네이버 제목 칸에 붙여 넣기<br>
 2. 초록 테두리 <b>본문</b> 안쪽을 마우스로 처음부터 끝까지 드래그 → Ctrl+C → 네이버 본문에 Ctrl+V (표·굵은 글씨가 같이 들어갑니다)<br>
-3. 노란 점선 상자는 지우고 그 자리에 같은 폴더의 <b>이미지 파일</b>을 올리기 (1-썸네일.png는 대표 이미지로)<br>
-4. 표가 붙여넣기로 깨지면 그 표를 지우고 같은 폴더의 <b>표1.png, 표2.png</b> 이미지를 순서대로 넣기<br>
+3. 노란 점선 상자는 지우고 그 자리에 같은 폴더의 <b>이미지 파일</b>을 올리기 (파일 이름에 '1-썸네일'이 들어간 것은 대표 이미지로)<br>
+4. 표가 붙여넣기로 깨지면 그 표를 지우고 같은 폴더의 <b>'표1', '표2'</b>가 들어간 이미지를 순서대로 넣기<br>
 5. 맨 아래 <b>태그</b>를 태그 칸에 붙여 넣고, 카테고리 <b>{p["cat"]}</b>, 주제 <b>{p.get("ntopic","")}</b> 선택 후 발행</div>
-<div class="box"><div class="lab">제목</div>{H.escape(p["title"])}</div>
+{seo_box(p)}<div class="box"><div class="lab">제목</div>{H.escape(p["title"])}</div>
 <div class="copy"><div class="lab">본문 (여기부터 복사)</div>
 {"".join(body)}
 </div>
