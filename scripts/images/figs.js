@@ -219,4 +219,13 @@ module.exports = {
   { type:"checklist", title:"따로 모으는 것", color:"#d9730d",
     items:[["택배 상자","테이프·송장 떼고 펼치기"],["우유팩","씻어 말려 종이팩으로"],["투명 페트병","라벨 떼고 전용 칸"],["컵라면 용기","씻으면 스티로폼"],["비닐","깨끗하면 비닐류"],["건전지·형광등","전용 수거함"]] }
 ],
+"pc-screen-capture-record-shortcuts": [
+  { type:"rows", title:"윈도우 캡처 단축키", color:"#3182f6",
+    items:[["Win + Shift + S","원하는 영역 캡처 → Ctrl+V로 붙여넣기"],["Win + PrtSc","전체 화면, 스크린샷 폴더에 바로 저장"],["Alt + PrtSc","지금 창만 복사"],["Win + Shift + R","화면 녹화 (윈도우 11 캡처 도구)"]] },
+  { type:"compare", title:"윈도우 화면 녹화, 뭘 쓸까", color:"#3182f6",
+    left:{t:"캡처 도구 녹화", sub:"Win + Shift + R", good:true, items:["영역을 드래그로 지정","바탕화면도 녹화 가능","강의·업무 화면에 적합"]},
+    right:{t:"Xbox Game Bar", sub:"Win + Alt + R", good:true, items:["창 하나 통째로 녹화","바탕화면은 안 되는 경우 많음","게임·프로그램 녹화에 적합"]} },
+  { type:"checklist", title:"녹화 전 확인할 것", color:"#3182f6",
+    items:[["마이크 켜기","녹화 도구 + 권한 설정"],["시스템 소리","옵션에서 켜기"],["알림 끄기","메시지가 찍히지 않게"],["개인정보 가리기","탭·파일명·메시지"]] }
+],
 };
