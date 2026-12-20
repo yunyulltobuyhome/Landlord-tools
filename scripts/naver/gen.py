@@ -1,4 +1,10 @@
 # 네이버 블로그 원고 생성기
+# 운영 원칙 (2026-12-20 사용자 결정: 네이버 블로그는 사이트와 따로 운영)
+# - 본문에 lifegongsik.com 등 외부 링크 금지. 사이트 이름 언급도 하지 않음
+# - 글마다 도입·끝맺음 말투를 다르게. "※ ○○년 ○월 기준", "👉 자세히 보기" 같은 고정 문구 반복 금지
+#   (기준일 안내가 필요하면 문장 속에 자연스럽게 넣고 표현을 글마다 바꿈)
+# - 태그는 핵심 4~5개
+# - 복사 안내 문구는 복사 상자 밖에만 둠
 # 사용법: python3 -I scripts/naver/gen.py data4 && node scripts/naver/render.js
 # dataN.py에 원고 데이터를 넣으면 docs/naver-blog/<dir>/ 에 원고.html과 이미지가 생깁니다.
 import json, os, sys, html as H
@@ -72,6 +78,8 @@ def ph(name, note):
     return f'<p style="margin:24px 0;padding:18px;border:2px dashed #f59f00;background:#fff9db;color:#8a5a00;font-weight:700;text-align:center">📷 여기에 이미지 넣기 → <u>{name}</u> {note}</p>'
 
 for p in POSTS:
+    if len(p["tags"].split()) > 5: raise SystemExit(f'{p["dir"]}: 태그는 핵심 5개 이하')
+    if "link" in p: raise SystemExit(f'{p["dir"]}: link 필드 금지 (네이버는 따로 운영)')
     d = os.path.join(OUT, p["dir"]); os.makedirs(d, exist_ok=True)
     c = p["color"]; body = []; tcount = 0; imgs = []
     for b in p["blocks"]:
@@ -88,7 +96,7 @@ for p in POSTS:
         elif k == "quote": body.append(f'<p style="font-size:18px;font-weight:800;margin:18px 0;padding:18px 20px;background:#f2f4f6;text-align:center">{b[1]}</p>')
         elif k in ("ul","ol"):
             body.append(f'<{k} style="font-size:16px;line-height:1.9;margin:12px 0 12px 22px">'+"".join(f"<li>{x}</li>" for x in b[1])+f"</{k}>")
-        elif k == "note": body.append(f'<p style="font-size:14px;color:#6b7684;margin:30px 0 10px">※ {b[1]}</p>')
+        elif k == "note": body.append(f'<p style="font-size:15px;line-height:1.8;color:#4e5968;margin:26px 0 10px">{b[1]}</p>')
         elif k == "table":
             tcount += 1; head, rows = b[1], b[2]
             t = '<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:15px">'
@@ -98,6 +106,8 @@ for p in POSTS:
             body.append(t)
             jobs.append((os.path.join(d, fname), 1080, None, table_img_html(p, head, rows)))
         elif k == "link":
+            raise SystemExit("네이버 원고에는 사이트 링크를 넣지 않습니다 (2026-12-20 사용자 결정: 네이버 블로그는 따로 운영)")
+        elif k == "_oldlink":
             t, u = p["link"]
             body.append(f'<p style="font-size:17px;font-weight:800;margin:20px 0;padding:20px;background:{p["bg"]};border-radius:12px">👉 {t}<br><a href="{u}" style="color:{c}">{u}</a></p>')
     jobs.append((os.path.join(d, fn(p,"1-썸네일.png")), 1080, 1080, thumb_html(p)))
@@ -106,12 +116,13 @@ for p in POSTS:
 <style>body{{font-family:"Pretendard Variable",-apple-system,"Malgun Gothic",sans-serif;background:#f2f4f6;margin:0;padding:24px 16px;color:#191f28}}.wrap{{max-width:760px;margin:0 auto}}.guide{{background:#191f28;color:#fff;border-radius:14px;padding:20px 22px;font-size:14px;line-height:1.8}}.guide b{{color:#ffd43b}}.copy{{background:#fff;border:3px solid {c};border-radius:14px;padding:28px 26px;margin-top:18px}}.lab{{font-size:12px;font-weight:800;color:{c};margin-bottom:6px}}.box{{background:#fff;border-radius:14px;padding:16px 20px;margin-top:14px;font-size:15px}}</style></head><body><div class="wrap">
 <div class="guide"><b>사용법</b> (이 검은 상자는 복사하지 마세요)<br>
 1. 아래 <b>제목</b>을 네이버 제목 칸에 붙여 넣기<br>
-2. 초록 테두리 <b>본문</b> 안쪽을 마우스로 처음부터 끝까지 드래그 → Ctrl+C → 네이버 본문에 Ctrl+V (표·굵은 글씨가 같이 들어갑니다)<br>
+2. 테두리 상자 <b>안쪽 글</b>만 마우스로 처음부터 끝까지 드래그 → Ctrl+C → 네이버 본문에 Ctrl+V (표·굵은 글씨가 같이 들어갑니다)<br>
 3. 노란 점선 상자는 지우고 그 자리에 같은 폴더의 <b>이미지 파일</b>을 올리기 (파일 이름에 '1-썸네일'이 들어간 것은 대표 이미지로)<br>
 4. 표가 붙여넣기로 깨지면 그 표를 지우고 같은 폴더의 <b>'표1', '표2'</b>가 들어간 이미지를 순서대로 넣기<br>
 5. 맨 아래 <b>태그</b>를 태그 칸에 붙여 넣고, 카테고리 <b>{p["cat"]}</b>, 주제 <b>{p.get("ntopic","")}</b> 선택 후 발행</div>
 {seo_box(p)}<div class="box"><div class="lab">제목</div>{H.escape(p["title"])}</div>
-<div class="copy"><div class="lab">본문 (여기부터 복사)</div>
+<div class="lab" style="margin-top:18px">▼ 아래 테두리 상자 안쪽만 복사 (이 줄은 복사하지 마세요)</div>
+<div class="copy">
 {"".join(body)}
 </div>
 <div class="box"><div class="lab">태그</div>{p["tags"]}</div>
