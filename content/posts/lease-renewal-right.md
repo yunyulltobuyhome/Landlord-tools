@@ -67,6 +67,6 @@ coverAlt: 계약서와 되돌림 화살표가 그려진 계약갱신청구권 �
 
 ## 같이 확인하면 좋은 것
 
-- 갱신하면서 보증금이 바뀌면 바뀐 계약서로 **확정일자를 다시 받아** 두세요. 방법은 [온라인 전입신고·확정일자 글](/posts/online-move-in-report-fixed-date/)에 있습니다.
+- 갱신하면서 보증금이 바뀌면 30일 안에 [전월세 신고](/posts/lease-report-jeonse-wolse/)를 하고, 바뀐 계약서로 **확정일자를 다시 받아** 두세요. 방법은 [온라인 전입신고·확정일자 글](/posts/online-move-in-report-fixed-date/)에 있습니다.
 - 보증보험을 들어 두었다면 갱신 계약에 맞춰 연장하거나 다시 가입해야 하는지 확인하세요. [전세보증보험 가입 조건 글](/posts/jeonse-deposit-guarantee-insurance/)을 참고하세요.
 - 새 집을 구해야 한다면 계약 전 [등기부·계약서 확인 글](/posts/jeonse-contract-check/)부터 보세요.
