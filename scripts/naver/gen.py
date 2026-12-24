@@ -84,6 +84,7 @@ from urllib.parse import urlparse
 OFFICIAL = ("nhis.or.kr", "nps.or.kr", "khug.or.kr", "kca.go.kr", "comwel.or.kr")
 def is_official(u):
     h = urlparse(u).hostname or ""
+    if h == "support.apple.com": return True  # IT 글은 제조사 공식 지원 문서 허용
     return h.endswith(".go.kr") or h in ("korea.kr", "www.korea.kr") or any(h == o or h.endswith("." + o) for o in OFFICIAL)
 def text_len(p):
     """본문 글자 수(공백 포함, 이미지·출처 제외)"""
