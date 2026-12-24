@@ -56,3 +56,5 @@ coverAlt: 적금 통장과 계산기가 그려진 이자 계산 표지 이미지
 - 비상금과 섞이지 않게 별도로 운영 ([비상금 계산표](/posts/emergency-fund-size/) 참고)
 
 이자 계산이 이해되면 [복리와 72의 법칙](/posts/compound-interest-rule-72/)으로 시간이 수익에 미치는 영향도 볼 수 있습니다.
+
+목돈을 한꺼번에 맡길 계획이라면 [1,000만원~1억원 예금 이자표](/posts/deposit-interest-10-million-won/)에서 금액별 세후 이자를 확인하세요.
