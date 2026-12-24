@@ -63,7 +63,7 @@ def pic_html(p, pic):
 def fn(p, base):
     """이미지 파일 이름 앞에 대표 키워드를 붙입니다(네이버 이미지 검색용)."""
     kw = p.get("kw")
-    return f"{kw.replace(' ', '')}-{base}" if kw else base
+    return f"{kw.replace(' ', '').replace('%', '')}-{base}" if kw else base
 
 def seo_box(p):
     if not p.get("kw"): return ""
