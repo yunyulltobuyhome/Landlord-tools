@@ -71,3 +71,5 @@ coverAlt: 얼어붙은 수도 계량기와 눈송이가 그려진 동파 예방 
 - 장기 외출 계획 시 대비
 
 결로와 곰팡이도 겨울철 단골 문제입니다. [결로·곰팡이 해결법](/posts/condensation-mold-winter/)도 함께 확인해 보세요.
+
+전월세 집에서 보일러나 배관이 이미 고장 났다면 [수리비를 집주인과 세입자 중 누가 내는지](/posts/boiler-repair-cost-landlord-tenant/)부터 확인하세요.
