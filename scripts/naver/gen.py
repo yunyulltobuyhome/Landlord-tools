@@ -1,6 +1,8 @@
 # 네이버 블로그 원고 생성기
 # 운영 원칙 (2026-12-20 사용자 결정: 네이버 블로그는 사이트와 따로 운영)
-# - 본문에 lifegongsik.com 등 외부 링크 금지. 사이트 이름 언급도 하지 않음
+# - 본문에 lifegongsik.com 등 우리 사이트 링크 금지. 사이트 이름 언급도 하지 않음
+# - 외부 링크는 공식 기관(go.kr, 공단·공사) 출처만 허용: ("src", 소제목, [(이름, 주소), ...])
+# - 본문(표 포함) 공백 포함 2,000~4,000자 (2026-12-24부터, data10 이후)
 # - 글마다 도입·끝맺음 말투를 다르게. "※ ○○년 ○월 기준", "👉 자세히 보기" 같은 고정 문구 반복 금지
 #   (기준일 안내가 필요하면 문장 속에 자연스럽게 넣고 표현을 글마다 바꿈)
 # - 태그는 핵심 4~5개
@@ -77,7 +79,27 @@ def seo_box(p):
 def ph(name, note):
     return f'<p style="margin:24px 0;padding:18px;border:2px dashed #f59f00;background:#fff9db;color:#8a5a00;font-weight:700;text-align:center">📷 여기에 이미지 넣기 → <u>{name}</u> {note}</p>'
 
+import re
+from urllib.parse import urlparse
+OFFICIAL = ("nhis.or.kr", "nps.or.kr", "khug.or.kr", "kca.go.kr", "comwel.or.kr")
+def is_official(u):
+    h = urlparse(u).hostname or ""
+    return h.endswith(".go.kr") or h in ("korea.kr", "www.korea.kr") or any(h == o or h.endswith("." + o) for o in OFFICIAL)
+def text_len(p):
+    """본문 글자 수(공백 포함, 이미지·출처 제외)"""
+    parts = []
+    for b in p["blocks"]:
+        if b[0] in ("p", "h", "quote", "note"): parts.append(b[1])
+        elif b[0] in ("ul", "ol"): parts += b[1]
+        elif b[0] == "table": parts += b[1] + [x for r in b[2] for x in r]
+    return len(re.sub(r"<[^>]+>", "", " ".join(parts)))
+OLD = {"data"} | {f"data{i}" for i in range(2, 10)}
+
 for p in POSTS:
+    n = text_len(p)
+    if (sys.argv[1] if len(sys.argv) > 1 else "data") not in OLD and not 2000 <= n <= 4000:
+        raise SystemExit(f'{p["dir"]}: 본문 {n}자 (2,000~4,000자 필요)')
+    print(p["dir"], n, "자")
     if len(p["tags"].split()) > 5: raise SystemExit(f'{p["dir"]}: 태그는 핵심 5개 이하')
     if "link" in p: raise SystemExit(f'{p["dir"]}: link 필드 금지 (네이버는 따로 운영)')
     d = os.path.join(OUT, p["dir"]); os.makedirs(d, exist_ok=True)
@@ -107,6 +129,10 @@ for p in POSTS:
             jobs.append((os.path.join(d, fname), 1080, None, table_img_html(p, head, rows)))
         elif k == "link":
             raise SystemExit("네이버 원고에는 사이트 링크를 넣지 않습니다 (2026-12-20 사용자 결정: 네이버 블로그는 따로 운영)")
+        elif k == "src":
+            for t, u in b[2]:
+                if not is_official(u): raise SystemExit(f"공식 기관 주소가 아님: {u}")
+            body.append(f'<p style="font-size:16px;font-weight:800;margin:32px 0 6px">{b[1]}</p>' + "".join(f'<p style="font-size:15px;line-height:1.8;margin:4px 0"><a href="{u}">{t}</a></p>' for t, u in b[2]))
         elif k == "_oldlink":
             t, u = p["link"]
             body.append(f'<p style="font-size:17px;font-weight:800;margin:20px 0;padding:20px;background:{p["bg"]};border-radius:12px">👉 {t}<br><a href="{u}" style="color:{c}">{u}</a></p>')
