@@ -126,25 +126,33 @@ function WeeklyHoliday() {
   );
 }
 
-/** 3.3%: 사업소득 원천징수 소득세 3% + 지방소득세 0.3% (각 10원 미만 절사) */
+/** 사업소득 원천징수: 2027년 지급분부터 소득세 2%(일부 3%) + 지방소득세 10% (각 10원 미만 절사) */
 function Withholding33() {
   const [mode, setMode] = useState<"gross" | "net">("gross");
+  const [pct, setPct] = useState<2 | 3>(2);
   const [amount, setAmount] = useState("1,000,000");
   const r = useMemo(() => {
     const a = num(amount);
     const calc = (gross: number) => {
-      let tax = Math.floor(gross * 0.03 / 10) * 10;
-      if (tax < 1000) tax = 0; // 소액부징수
+      const tax = Math.floor(Math.round(gross * pct) / 100 / 10) * 10;
       const local = Math.floor(tax * 0.1 / 10) * 10;
       return { gross, tax, local, net: gross - tax - local };
     };
     if (mode === "gross") return calc(a);
-    let g = Math.ceil(a / 0.967);
+    let g = Math.max(0, Math.floor(a / (1 - pct * 0.011)) - 20);
     while (calc(g).net < a) g += 1;
     return calc(g);
-  }, [mode, amount]);
+  }, [mode, pct, amount]);
   return (
-    <Box title="3.3% 계산기 (프리랜서 사업소득)" note="사업소득 원천징수 세율 3%(소득세)와 지방소득세(소득세의 10%)로 계산하고 각 세액의 10원 미만은 절사했습니다. 소득세가 1,000원 미만이면 징수하지 않습니다(소액부징수). 최종 세금은 다음 해 5월 종합소득세 신고로 정산됩니다.">
+    <Box title="원천징수 계산기 (프리랜서 2.2%·3.3%)" note="2027년 1월 1일 이후 지급분은 소득세 2%, 2026년 지급분과 의료보건 용역·보험모집인 등은 3%로 계산합니다. 지방소득세는 소득세의 10%이고 각 세액의 10원 미만은 절사했습니다. 최종 세금은 다음 해 5월 종합소득세 신고로 정산됩니다.">
+      <div className="flex gap-2 text-[14px]">
+        {([2, 3] as const).map((p) => (
+          <button key={p} type="button" onClick={() => setPct(p)} aria-pressed={pct === p} className="px-3 py-1.5 font-medium"
+            style={{ borderRadius: 999, border: "1px solid var(--line)", background: pct === p ? "var(--ink)" : "#fff", color: pct === p ? "#fff" : "var(--ink)" }}>
+            {p === 2 ? "2.2% (2027년부터)" : "3.3% (2026년까지·일부 직종)"}
+          </button>
+        ))}
+      </div>
       <div className="flex gap-2 text-[14px]">
         {(["gross", "net"] as const).map((m) => (
           <button key={m} type="button" onClick={() => setMode(m)} className="px-3 py-1.5 font-medium"
@@ -156,8 +164,8 @@ function Withholding33() {
       <Field label={mode === "gross" ? "세전 지급액" : "받고 싶은 실수령액"} value={amount} onChange={setAmount} suffix="원" />
       <Result rows={[
         ["세전 지급액", won(r.gross), mode === "net"],
-        ["소득세(3%)", won(r.tax)],
-        ["지방소득세(0.3%)", won(r.local)],
+        [`소득세(${pct}%)`, won(r.tax)],
+        [`지방소득세(${(pct / 10).toFixed(1)}%)`, won(r.local)],
         ["실수령액", won(r.net), mode === "gross"],
       ]} />
     </Box>

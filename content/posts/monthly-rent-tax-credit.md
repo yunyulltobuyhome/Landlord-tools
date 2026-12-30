@@ -4,8 +4,9 @@ coverTitle: 월세 세액공제 조건과 금액
 description: 총급여 8,000만원 이하 무주택 근로자는 월세의 15~17%를 세금에서 돌려받을 수 있습니다. 월세별 공제 금액, 전입신고·계약 명의처럼 탈락하기 쉬운 조건, 주말부부 변경점, 놓친 해를 되찾는 방법을 정리했습니다.
 category: money
 date: 2026-12-26
+updated: 2026-12-30
 summary: 월세 세액공제는 총급여 8,000만원 이하 무주택 근로자가 연 1,000만원까지 낸 월세의 15% 또는 17%를 세금에서 빼 주는 제도입니다. 월세 60만원을 1년 내면 총급여 5,500만원 이하일 때 최대 122만 4,000원입니다. 등본 주소와 임대차계약서 주소가 같아야 하고, 전입신고를 하지 않으면 받을 수 없습니다. 2026년 귀속부터는 주소가 다른 맞벌이 주말부부도 각자 공제받을 수 있으며, 놓친 해는 5년 안에 경정청구로 신청할 수 있습니다.
-sources: 국세청 월세액 세액공제 안내|https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40613&cntntsId=239025 ;; 국세청 보도자료(2026년 귀속 연말정산)|https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&bbsId=1028&nttSn=1356780 ;; 국세상담센터 자주 묻는 질문(월세)|https://call.nts.go.kr/call/qna/selectQnaInfo.do?mi=1318&ctgId=CTG11906 ;; 대한민국 정책브리핑(연말정산, 놓치지 말아야 할 포인트)|https://www.korea.kr/news/policyNewsView.do?newsId=148957247
+sources: 법령정보센터(조세특례제한법 신구조문대비표)|https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292831&lsId=001584&ancYd=20261222&ancNo=22152&chrClsCd=010202&urlMode=lsEfInfoR&viewCls=lsOldAndNew&ancYnChk=0 ;; 국세청 월세액 세액공제 안내|https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40613&cntntsId=239025 ;; 국세청 보도자료(2026년 귀속 연말정산)|https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&bbsId=1028&nttSn=1356780 ;; 국세상담센터 자주 묻는 질문(월세)|https://call.nts.go.kr/call/qna/selectQnaInfo.do?mi=1318&ctgId=CTG11906 ;; 대한민국 정책브리핑(연말정산, 놓치지 말아야 할 포인트)|https://www.korea.kr/news/policyNewsView.do?newsId=148957247
 tags: 월세 세액공제, 월세 세액공제 조건, 월세 연말정산, 월세 세액공제 서류, 월세 경정청구
 coverAlt: 집 열쇠와 원화 표시가 그려진 월세 세액공제 조건 표지 이미지
 ---
@@ -57,7 +58,7 @@ coverAlt: 집 열쇠와 원화 표시가 그려진 월세 세액공제 조건 �
 - **주말부부**: 직장 때문에 주소가 다른 무주택 맞벌이 부부는 **각자** 월세 공제를 받을 수 있습니다. 한도는 부부를 합쳐 연 1,000만원입니다.
 - **자녀가 셋 이상인 가구**: 집 면적 기준이 85㎡에서 **100㎡**로 넓어졌습니다.
 
-2027년에 내는 월세부터 한도를 1,000만원보다 올리는 세법 개정도 추진됐습니다. 최종 확정된 금액은 확인하지 못했으므로, 이번 연말정산은 **1,000만원**으로 계산하세요.
+**2027년 1월 1일 이후 내는 월세부터는 한도가 1,400만원**으로 오릅니다. 2026년 12월 22일 공포된 조세특례제한법에 들어간 내용이고, 청년 근로자에게는 17% 공제율을 적용하는 규정도 생겼습니다. 다만 이번 연말정산은 2026년에 낸 월세가 대상이라 **1,000만원**으로 계산합니다. 새 한도는 2028년 초 연말정산부터 반영됩니다.
 
 ## 준비할 서류
 
