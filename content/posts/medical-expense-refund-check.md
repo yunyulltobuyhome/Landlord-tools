@@ -57,3 +57,4 @@ coverAlt: 병원 십자 표시와 되돌아오는 화살표가 그려진 병원�
 - 내년 건강보험료가 어떻게 바뀌는지는 [2027 건강보험료율 글](/posts/health-insurance-rate-2027/)을 참고하세요.
 - 의료비는 연말정산 의료비 세액공제와도 연결되니, [연말정산 간소화 자료 확인 글](/posts/year-end-simplified-data-check/)에서 빠진 의료비가 없는지 확인해 보세요.
 - 병원비 말고도 찾아가지 않은 돈이 있는지 궁금하다면 [숨은 보험금과 휴면 계좌 찾기](/posts/find-hidden-insurance-dormant-accounts/)를 함께 해 보세요.
+- 사고로 다친 적이 있다면 사는 지역이 들어 둔 [시민안전보험](/posts/citizen-safety-insurance-check/)도 조회해 보세요.

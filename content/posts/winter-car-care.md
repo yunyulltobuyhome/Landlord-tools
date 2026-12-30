@@ -71,4 +71,4 @@ coverAlt: 눈 쌓인 자동차와 배터리가 그려진 겨울철 차량 점검
 
 요즘 차량은 길게 예열할 필요 없이 시동 후 짧게(수십 초~1분) 둔 뒤 천천히 출발하는 것이 일반적인 권장입니다. 처음 몇 분은 급가속을 피하세요. 눈길과 빙판길에서는 **차간 거리를 평소보다 두세 배** 넓히고, 급브레이크 대신 엔진 브레이크와 가볍게 나눠 밟는 방식으로 속도를 줄입니다.
 
-겨울철 차량 말고 집 안 안전도 챙기려면 [수도 동파 예방](/posts/frozen-pipes-prevention/)과 [전기장판 안전 수칙](/posts/electric-blanket-safety/)도 같이 확인하세요.
+겨울철 차량 말고 집 안 안전도 챙기려면 [수도 동파 예방](/posts/frozen-pipes-prevention/)과 [전기장판 안전 수칙](/posts/electric-blanket-safety/)도 같이 확인하세요. 빙판길에서 걷다가 다쳤다면 [시민안전보험 조회 방법](/posts/citizen-safety-insurance-check/)을 먼저 보세요.
